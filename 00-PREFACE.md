@@ -2,36 +2,36 @@
 
 ## Why this document exists
 
-This Hermes installation has grown into a substantial system: 877 skills, 85 MCP server entries,
-19 model providers, 26 active plugins, 176 sessions and more than 230 million tokens consumed.
-None of that was documented in one place. This document is that single place. It records what is
-installed, how it is configured, how traffic is routed, what runs automatically, and what is broken.
+This Hermes installation is a living, daily-driver AI agent system that has grown through continuous iteration: **961 skills**, **78 declared MCP servers** (pruned to **8 active**), **15 model providers** with an **84-route fallback chain**, **34 active plugins**, **11 cron jobs**, **584 sessions**, and more than **838 million tokens** processed.
+
+Instead of letting knowledge stay scattered across configs and terminal history, this repository is the single, evolving record of what is installed, how it is configured, how traffic is routed, what optimizations were applied, what was retired, and what we learned along the way.
+
+## Living documentation philosophy
+
+This is **not** a static blueprint. The environment is actively used, updated, optimized, and experimented on. Each verification pass updates the core chapters and adds a dated operational log (`docs/08`, `docs/09`, …) so anyone reading can see how a `$0`-budget, CPU-only agent setup evolves in real life.
 
 ## Scope
 
-In scope: the installation layout under %LOCALAPPDATA%\hermes; config.yaml in full; MCP servers;
-model providers and the three-layer routing chain; skills and plugins; cron jobs and their run
-history; sessions and token accounting; the external projects on D: that build on Hermes.
+In scope: the installation layout under `%LOCALAPPDATA%\hermes`; `config.yaml` structure and optimizations; MCP servers (active vs disabled); model providers and routing/fallback chains; skills and plugins; cron jobs and sessions (`state.db`); Windows scheduled tasks; the external projects on `D:` that build on Hermes.
 
-Out of scope: credential values (redacted by policy); third-party services unrelated to Hermes;
-any modification of the running system.
+Out of scope: credential values (redacted by policy); third-party services unrelated to Hermes; automated modification of the running system from this repo.
 
 ## Method
 
-Everything here came from read-only inspection:
+Everything here came from read-only inspection (latest pass: **2026-12-02**):
 
 | Source | What it gave |
 |---|---|
-| config.yaml (3,318 lines, v51) | MCP servers, providers, plugins, skills, model, security |
-| cron/jobs.json | Cron job definitions and run history |
-| state.db (read-only SQL) | Sessions, model usage, token totals |
-| plugins/, skills/, bin/ | Filesystem inventory |
-| Local HTTP probes | IcyCache and gateway health |
-| hermes.exe gateway status | Gateway process state |
+| `config.yaml` (4,734 lines, v54) | MCP servers, providers, 84 fallback routes, plugins, skills, compression, guardrails, security |
+| `cron/jobs.json` | 11 cron job definitions and schedules |
+| `state.db` (read-only SQL) | 584 sessions, 148,481 messages, 838.9M tokens, model usage |
+| `plugins/`, `skills/`, `profiles/`, `bin/` | Filesystem inventory |
+| `hermes.exe --version` & `gateway status` | Runtime version (`v0.23.5`), Python (`3.14.9`), gateway state |
+| `schtasks /query` | Registered Windows scheduled tasks |
 
 ## Conventions
 
-- Prose in English; commands, paths and identifiers in their native form.
-- Figures are measurements, taken once, with the command shown.
-- Anything uncertain is labelled as such rather than presented as fact.
-- [REDACTED] marks a removed secret.
+- Prose in English; commands, paths, and identifiers in their native form.
+- Figures are measurements taken directly from the live host, never guessed.
+- Anything uncertain or historical (e.g., baseline PNG charts from `2026-11-01`) is labelled as such.
+- `[REDACTED]` marks a removed secret or private identifier.

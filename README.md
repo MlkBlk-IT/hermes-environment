@@ -1,21 +1,29 @@
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/hermes-environment/master/assets/mlkblk-banner-v5.svg" width="100%" alt="HERMES environment banner"/></div>
-
-<div align="center"><img src="assets/mlkblk-logo.jpg" width="700" alt="MLKBLK logo"/></div>
+<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v5.svg" width="100%" alt="MLKBLK — AI infrastructure & agent-platform builder" /></div>
 
 <h1 align="center" style="color: #16233A;">Hermes Environment</h1>
-<p align="center" style="font-size: 1.2rem; color: #17A398; font-weight: 500;">
-  Complete Technical Documentation — Verified from Live Installation
+
+<p align="center" style="font-size: 1.1rem; color: #17A398; font-weight: 500;">
+  Part of the <a href="https://github.com/MlkBlk-IT">MLKBLK-IT ecosystem</a> — local-first AI infrastructure, documented live.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Hermes-Agent-16233A?style=for-the-badge&logo=github" alt="Hermes Agent"/>
+  <img src="https://img.shields.io/badge/Hermes-v0.23.5-16233A?style=for-the-badge&logo=github" alt="Hermes Agent v0.23.5"/>
+  <img src="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge" alt="Living Project"/>
   <img src="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows" alt="Windows 11"/>
   <img src="https://img.shields.io/badge/Local_Inference-CPU_Only-FF6B35?style=for-the-badge" alt="CPU Only"/>
-  <img src="https://img.shields.io/badge/Providers-19-17A398?style=for-the-badge" alt="19 Providers"/>
-  <img src="https://img.shields.io/badge/MCP_Servers-58-4AAEA0?style=for-the-badge" alt="58 MCP Servers"/>
-  <img src="https://img.shields.io/badge/Skills-596_Active-16233A?style=for-the-badge" alt="596 Active Skills"/>
-  <img src="https://img.shields.io/badge/Plugins-26_Active-FF6B35?style=for-the-badge" alt="26 Active Plugins"/>
+  <img src="https://img.shields.io/badge/Providers-15-34a853?style=for-the-badge&labelColor=0b1f4d" alt="15 Providers"/>
+  <img src="https://img.shields.io/badge/MCP_Servers-8_Active_/_78-4AAEA0?style=for-the-badge" alt="8 Active of 78 MCP Servers"/>
+  <img src="https://img.shields.io/badge/Skills-961-16233A?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/>
+  <img src="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d" alt="34 Active Plugins"/>
 </p>
+
+---
+
+> [!NOTE]
+> ### 🌱 Living Project — Evolving in Public
+> **This repository is a living engineering logbook, not a frozen tutorial.**
+> I use this Hermes environment every day — I update it, optimize it, experiment with new patterns, retire tools that no longer earn their keep, break things, measure the impact, and document what actually works.
+> Follow the commit history and `docs/08–09+` operational logs to see how a real, `$0`-budget, CPU-only AI agent setup evolves over time as we learn by doing.
 
 ---
 
@@ -23,15 +31,28 @@
 
 | | |
 |---|---|
-| **What it is** | The **complete technical record** of a Hermes agent install on a Dell Latitude 5420 (Windows 11 build 26300, 32 GB RAM, Iris Xe, **0 VRAM** — CPU-only inference). |
-| **What it covers** | 19 providers · 58 MCP servers · 596 active skills (+460 archived) · 26 plugins · 7 cron jobs · 196 sessions · 30+ projects on D:. |
-| **What it is not** | Not an installer, not a runtime. Every figure was read from the live machine with **read-only inspection**, then redacted (`annexes/B-redacted-secrets.md`). |
-| **Snapshot date** | Verified **2026-10-31 → 2026-11-02**. The counts are a *dated snapshot*, not live values — the environment keeps moving. |
-| **Layout** | `00-PREFACE` · `01-TABLE-OF-CONTENTS` · `02-GLOSSARY` · `docs/01→07` · `annexes/A→C` · `assets/figures/` |
+| **What it is** | The **live, empirically verified technical record** of a Hermes Agent (`v0.23.5`) install on a Dell Latitude 5420 (Windows 11 build 26300, 32 GB RAM, Iris Xe, **0 VRAM** — CPU-only inference). |
+| **What it covers** | 15 providers · 84 fallback routes · 78 MCP servers (**8 active** / 70 disabled) · 961 skills · 34 active plugins · 11 cron jobs · 584 sessions (`838.9M` tokens) · 40+ dirs on `D:`. |
+| **What it is not** | Not an installer, not a runtime, not a static spec. Every metric is read from the live machine with **read-only inspection**, then redacted ([Annex B](annexes/B-redacted-secrets.md)). |
+| **Latest verification** | **2026-12-02** (`Hermes Agent v0.23.5`, `config.yaml` v54 / 4,734 lines). Counts evolve continuously as the setup is iterated on. |
+| **Layout** | `00-PREFACE` · `01-TABLE-OF-CONTENTS` · `02-GLOSSARY` · `docs/01→09` · `annexes/A→C` · `assets/figures/` |
 
 ---
 
-## What's new — 2026-11-28 — Repository hygiene & unified visuals
+## What's new — 2026-12-02 — `v0.23.5` Update, Legacy Retirement & Context Optimizations
+
+| Tag | Change | Evidence |
+|---|---|---|
+| 🚀 upgrade | Upgraded to **Hermes Agent `v0.23.5`** (`a428f5344f77`), Python `3.14.9`, OpenAI SDK `2.54.0` | `hermes.exe --version` |
+| 🧹 simplify | **Retired** `IcyCache`, `IcyLoom`, and `Osiris` from the active runtime chain | Direct `vertex` + 84-entry `fallback_providers` |
+| ⚡ optimize | Pruned active MCP footprint to **8 enabled / 70 disabled** (78 declared) to cut prompt/RAM overhead | `config.yaml` v54 (4,734 lines) |
+| 🧠 context | Enabled `micro_compact` (every 2 turns), `prepare_ahead`, `tail_mode: lean`, `prompt_caching: 1h`, `tool_budget` (`8,000` chars), `tool_loop_guardrails` | `config.yaml` v54 |
+| ⏱️ ops | Expanded cron to **11 active jobs** (added `Dream nocturne`, `Optimisation hebdo`, `model-sentinel`, `Nous OAuth probe`, `Gateway liveness watchdog`, `ai-events-montreal-free`) | `cron/jobs.json` |
+| 🧊 safety | Froze `coder` & `researcher` profiles (`2026-11-27`) due to legacy memory references | `profiles/FROZEN-PROFILES-NOTE.md` |
+| 📖 full log | Detailed breakdown of the update & optimizations | [docs/09-update-optimizations-2026-12-02.md](docs/09-update-optimizations-2026-12-02.md) |
+
+<details>
+<summary>Previous update — 2026-11-28 — Repository hygiene & unified visuals</summary>
 
 | Tag | Change | Evidence |
 |---|---|---|
@@ -39,46 +60,53 @@
 | 🧹 privacy | Git history sanitised: author identity → GitHub noreply; local network details redacted | verified on a fresh clone: 0 occurrences |
 | 🛡️ hardening | GitHub secret scanning + push protection enabled | repository settings |
 | 🎨 visuals | Unified MLKBLK banner v5 (same design system as the profile) | `assets/mlkblk-banner-v5.svg` |
-| ⚠️ note | Commit SHAs changed with the history rewrite — re-clone, or `git fetch && git reset --hard origin/<branch>` | — |
+
+</details>
+
+---
 
 ## 🎯 Purpose
 
-This repository contains the **complete, empirically verified record** of the Hermes agent installation on a Dell Latitude 5420 (Windows 11, build 26300, 32 GB RAM, Intel Iris Xe — **no GPU, CPU-only inference**).
+This repository documents the **complete, empirically verified state** of a daily-driver Hermes Agent installation on a Dell Latitude 5420 (Windows 11, build 26300, 32 GB RAM, Intel Iris Xe — **no GPU, CPU-only inference**).
 
-Every metric, figure, and configuration detail comes from **read-only inspection of the live installation** — files, databases, running services, and runtime probes. No assumptions, no memory recalls.
+Every metric, figure, and configuration detail comes from **read-only inspection of the live installation** — files, SQLite databases, running services, and runtime probes. No assumptions, no memory recalls.
 
 ---
 
 ## 🏗️ Architecture Overview
 
 <p align="center">
-  <img src="assets/figures/fig_architecture.png" alt="System Architecture" width="900"/>
+  <img src="assets/figures/fig_architecture.png" alt="System Architecture (2026-11-01 baseline)" width="900"/>
 </p>
+<p align="center"><sub><i>Note: Static PNG figures in <code>assets/figures/</code> reflect the 2026-11-01 baseline snapshot. The current 2026-12-02 routing chain is shown below.</i></sub></p>
 
-The routing chain is intentionally minimal and free-tier only:
+The routing chain was simplified on **2026-12-02** (removing the retired `IcyCache` / `IcyLoom` / `Osiris` layer) while staying strictly `$0` / free-tier first:
 
+```text
+Hermes Agent v0.23.5 (Gateway :8642)
+  ├─ Default: vertex (deepseek-ai/deepseek-v4.1-flash-maas) + prompt_caching (1h)
+  ├─ Fallback chain: 84 ordered routes across nvidia, gemini, openrouter, kilo, cloudflare, groq, vertex
+  ├─ Delegation: hermes-free via OmniRoute (:20128) — max 4 concurrent children, depth 2
+  ├─ Memory: qwen-chroma-auto → Qdrant (:6333 / :16333) + LM Studio embeddings (:1234)
+  └─ Last resort: LM Studio (:1234, CPU-only, local_runtime: false)
 ```
-Hermes Agent → IcyCache:8080 (local cache/proxy) → OmniRoute:20128 (14 providers, 123 models) → LM Studio:1234 (fallback)
-```
-
-- **IcyCache** (port 8080) — local LLM response cache, deduplicates by SHA256 of normalized request
-- **OmniRoute** (port 20128) — multi-provider gateway with fallback, no programmatic free-tier filtering
-- **LM Studio** (port 1234) — last-resort local inference (qwen3-embedding-4b for Qdrant indexing)
 
 ---
 
-## 📊 Key Metrics (Live Verified)
+## 📊 Key Metrics (Live Verified — 2026-12-02)
 
 | Component | Count | Detail |
 |-----------|-------|--------|
-| **LLM Providers** | 19 | icycache, cerebras, cloudflare, copilot, google-aistudio, groq, huggingface-custom, kilo, kilo-custom, llm7io, lmstudio, mistral-custom, nous, nvidia, ollama, omniroute, openrouter, openrouter-custom, vertex |
-| **MCP Servers** | 58 named | 85 config lines → ~126 entries; local: loom, icycache, omniroute, qwen-chroma, pwsh, filesystem, sqlite, markitdown, time |
-| **Active Skills** | 596 | 876 SKILL.md files on disk (index compressed to ~22k tokens, descriptions ≤60 chars) |
-| **Archived Skills** | 460 | Cold-archived to `skills_archive/`, reversible via `INDEX.md` |
-| **Active Plugins** | 26 | Including: loom-context-cache, skill-retrieval, tokenwatch, qwen-chroma-auto, hermes-connector, rea, shodan, snyk, approval-ledger, context-audit |
-| **Cron Jobs** | 7 (6 enabled) | Health check (5 min), daily briefings (7/8/9 AM), quota watch (disabled), nous expiry watch |
-| **Sessions** | 196 | Tracked in `state.db` (419 MB) with token accounting per model/provider |
-| **Projects on D:** | 30+ | IcyCache, Icy-Loom, Loom, Osiris, LoFT, ViaRoma, OpenClaw, Lab-SRV1, MCP collections, and more |
+| **Hermes Runtime** | `v0.23.5` | Git install (`a428f5344f77`), Python `3.14.9`, OpenAI SDK `2.54.0` |
+| **Config** | `v54` | `config.yaml`: `4,734` lines (`160,828` bytes), `50` top-level sections |
+| **LLM Providers** | `15` | `cloudflare`, `copilot`, `groq`, `huggingface`, `kilo`, `llm7io`, `lmstudio`, `mistral-custom`, `nous`, `nvidia`, `ollama`, `omniroute`, `openrouter`, `ovhcloud`, `vertex` |
+| **Fallback Routes** | `84` | Ordered multi-provider fallback list (`min_switch_reset_seconds: 60`) |
+| **MCP Servers** | `8` active / `78` declared | Active: `ai_stack_github`, `apify`, `context7`, `craft-anything`, `desktopcommander`, `pwsh`, `qwen-chroma`, `windows-mcp` (`70` disabled to save tokens/RAM) |
+| **Skills** | `961` | `961` `SKILL.md` files across `257` top-level dirs (`auto_load`: `master-prompt`, `always-on`) |
+| **Plugins** | `34` active / `48` disabled | `51` entries in `plugins/` — incl. `advisor`, `agent-checkpoint`, `crew`, `escalation-governor`, `foreman`, `rtk-rewrite`, `skill-retrieval`, `tokenwatch`, `toolrecall-light`, `vaultknox`, `vt-check` |
+| **Cron Jobs** | `11` (all enabled) | Briefings (7/8/8:15 AM), `nous-expiry-watch`, `Quota check` (hourly), `ai-events-montreal-free`, `Gateway liveness watchdog` (10 min), `Nous OAuth probe` (6h), `model-sentinel` (7/19h), `Dream nocturne` (3:30 AM), `Optimisation hebdo` (Sun 4 AM) |
+| **Sessions** | `584` (`516` archived) | `state.db` (`1.19 GB`), `148,481` messages, **`838.9M` tokens** (`809.2M` in / `26.4M` out / `3.3M` reasoning) |
+| **Projects on D:** | `40+` dirs | Hermes ecosystem, labs, security tools, Android & Windows apps |
 
 ---
 
@@ -86,37 +114,32 @@ Hermes Agent → IcyCache:8080 (local cache/proxy) → OmniRoute:20128 (14 provi
 
 <div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/project-grid-v7.svg" width="100%" alt="MLKBLK-IT portfolio — HERMES flagship" /></div>
 
-Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested and documented **on this Hermes environment**. The flagship is this repository; the sibling projects below share the same host, the same routing chain and the same design system.
+Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, and documented **on this Hermes environment**.
 
 | Project | Repo | What it is |
 |---------|------|------------|
-| **HERMES environment** | [hermes-environment](https://github.com/MlkBlk-IT/hermes-environment) | This repo — complete verified documentation of the runtime |
+| **HERMES environment** | [hermes-environment](https://github.com/MlkBlk-IT/hermes-environment) | This repo — living verified documentation of the runtime |
 | **Lab-SRV1** | [MlkBlk-IT/Lab-SRV1](https://github.com/MlkBlk-IT/Lab-SRV1) | Hyper-V & Windows Server security lab — AD, GPO, hardening, detection |
 | **Redmi HomeLab** | [MlkBlk-IT/Redmi-Note-10-HomeLab](https://github.com/MlkBlk-IT/Redmi-Note-10-HomeLab) | Android + Linux + eBPF + networking home lab |
 | **FocusDopa** | [MlkBlk-IT/FocusDopa-Android](https://github.com/MlkBlk-IT/FocusDopa-Android) | Android focus assistant and reminders |
 | **Smart RAM Booster** | [MlkBlk-IT/smart-ram-booster](https://github.com/MlkBlk-IT/smart-ram-booster) | Windows 11 RAM optimizer — native engine, real measurements |
 | **ViaRoma** | private | Full AI gateway, built solo in 16h |
 | **LoFT** | private | — |
-| **Osiris** | [d:/mcp-osiris](https://github.com/MlkBlk-IT) | MCP audit / progress tracking server |
-| **Loom / Icy-Loom** | [D:/Icy-Loom](https://github.com/MlkBlk-IT) | MCP context-cache — lossless context offloading |
-| **IcyCache** | [D:/IcyCache](https://github.com/MlkBlk-IT) | LLM response cache with hit-rate instrumentation |
 | **Mcp-QadGraph** | [D:/](https://github.com/MlkBlk-IT) | MCP + Qdrant graph integration |
-| **OpenClaw** | [D:/](https://github.com/MlkBlk-IT) | — |
+| **IcyCache / Icy-Loom / Osiris** | archived / retired | Earlier experiments (retired from active Hermes runtime in Nov/Dec 2026) |
 
 ---
 
 ## 🧪 Lab-SRV1
 
-**Lab-SRV1** is the security lab that validates the Hermes environment: a Hyper-V host running Windows Server + Active Directory, used for defensive validation, detection engineering and remediation drills.
+**Lab-SRV1** is the security lab that validates the Hermes environment: a Hyper-V host running Windows Server + Active Directory, used for defensive validation, detection engineering, and remediation drills.
 
 - **[MlkBlk-IT/Lab-SRV1](https://github.com/MlkBlk-IT/Lab-SRV1)** — Hyper-V & Windows Server security lab
-- The Lab runs on the same Latitude 5420 documented here — CPU-only, free-tier, read-only evidence collection
+- Runs on the same Latitude 5420 documented here — CPU-only, free-tier, read-only evidence collection
 
 ---
 
----
-
-## 🎨 Design System (Reproduced from Source DOCX)
+## 🎨 Design System
 
 | Token | Hex | Usage |
 |-------|-----|-------|
@@ -124,7 +147,7 @@ Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested and
 | **TEAL** | `#17A398` | Primary accent, links, badges, highlights |
 | **TEAL (asset)** | `#4AAEA0` | Figure accents, chart segments |
 | **RED** | `#E53E3E` | Alerts, failures, critical metrics |
-| **AMBER** | `#F6AD55` | Warnings, pending states, cron disabled |
+| **AMBER** | `#F6AD55` | Warnings, pending states, frozen/disabled |
 
 All figures in `assets/figures/` use this palette consistently.
 
@@ -132,44 +155,37 @@ All figures in `assets/figures/` use this palette consistently.
 
 ## 📁 Repository Structure
 
-```
+```text
 hermes-environment/
-├── README.md                    ← This file
-├── 00-PREFACE.md                ← Why this doc exists, scope, method
-├── 01-TABLE-OF-CONTENTS.md      ← Full TOC with anchors
-├── 02-GLOSSARY.md               ← Vocabulary used throughout
+├── README.md                              ← This file (living project overview)
+├── 00-PREFACE.md                          ← Why this doc exists, scope, method
+├── 01-TABLE-OF-CONTENTS.md                ← Full TOC with links
+├── 02-GLOSSARY.md                         ← Vocabulary used throughout
 ├── docs/
-│   ├── 01-installation.md       ← Host, paths, binaries, install layout
-│   ├── 02-configuration.md      ← config.yaml (3,318 lines, v51) sections
-│   ├── 03-mcp-servers.md        ← Full 58-server inventory with categories
-│   ├── 04-providers-models.md   ← 19 providers, routing layers, model usage
-│   ├── 05-skills-plugins.md     ← 596 active / 460 archived skills, 26 plugins
-│   ├── 06-cron-sessions.md      ← 7 cron jobs, 196 sessions, token accounting
-│   ├── 07-projects-ecosystem.md ← D:\ project inventory (30+ dirs)
-│   └── 08-setup-ops-2026-11-04.md ← Versioned setup, weekly backup, 3 profiles + Kanban, liveness alert
+│   ├── 01-installation.md                 ← Host, paths, binaries, v0.23.5 runtime, gateway
+│   ├── 02-configuration.md                ← config.yaml (4,734 lines, v54) & optimizations
+│   ├── 03-mcp-servers.md                  ← 78 declared MCP servers (8 active / 70 disabled)
+│   ├── 04-providers-models.md             ← 15 providers, 84 fallback routes, 838.9M token usage
+│   ├── 05-skills-plugins.md               ← 961 skills, 34 active / 48 disabled plugins
+│   ├── 06-cron-sessions.md                ← 11 cron jobs, 584 sessions, state.db (1.19 GB)
+│   ├── 07-projects-ecosystem.md           ← D:\ project inventory & active/retired infra
+│   ├── 08-setup-ops-2026-11-04.md         ← Historical log: versioned setup, backup, profiles, liveness
+│   └── 09-update-optimizations-2026-12-02.md ← Update v0.23.5, legacy retirement, context/MCP optimizations
 ├── annexes/
-│   ├── A-full-inventory.md      ← Raw tables: config, providers, MCP, plugins, cron
-│   ├── B-redacted-secrets.md    ← Secret handling policy (all values redacted)
-│   └── C-personal-notes.md      ← Observations, open issues, drift log
-└── assets/figures/
-    ├── fig_architecture.png     ← Routing chain + component diagram
-    ├── fig_cache_by_source.png  ← Cache hit breakdown by provider
-    ├── fig_cron.png             ← Cron timeline & success rates
-    ├── fig_economy.png          ← Token savings over time
-    ├── fig_fallback.png         ← Fallback chain visualization
-    ├── fig_index_opt.png        ← Skills index compression (70k → 22k tokens)
-    ├── fig_models.png           ← Model usage distribution
-    └── fig_tokens_donut.png     ← Token spend by provider
+│   ├── A-full-inventory.md                ← Raw summary tables (live 2026-12-02)
+│   ├── B-redacted-secrets.md              ← Secret handling policy (all values redacted)
+│   └── C-personal-notes.md                ← Observations, rationale, known issues, lessons learned
+└── assets/figures/                        ← Baseline visual charts (2026-11-01 snapshot)
 ```
 
 ---
 
 ## 🔐 Security Statement
 
-> **No credential value appears in this documentation.** Every API key, token, secret, and connection string is replaced by `[REDACTED]`. See [Annex B](annexes/B-redacted-secrets.md) for the full redaction policy.
+> **No credential value appears in this documentation.** Every API key, token, secret, project ID, and connection string is replaced by `[REDACTED]`. See [Annex B](annexes/B-redacted-secrets.md) for the full redaction policy.
 
-- `allow_private_urls: true` — permits local-only services (IcyCache, OmniRoute, LM Studio)
-- `protected_instruction_files: true` — blocks external content from overriding instructions
+- `allow_private_urls: true` — permits local-only services (OmniRoute, Qdrant, LM Studio)
+- `protected_instruction_files: true` — blocks external content from overriding `SOUL.md` and instruction files
 - `redact_secrets: ***` — automatic redaction in logs and tool output
 - Telemetry: `shared_metrics: {enabled: false, send: false}`
 
@@ -177,40 +193,38 @@ hermes-environment/
 
 ## 🚀 Quick Start (For Reference)
 
-This is a **documentation repository** — not a runnable installer. To replicate the environment:
+This is a **documentation repository** — not a runnable installer. To replicate the current architecture:
 
-1. **Install Hermes** (Windows): `irm https://hermes.nousresearch.com/install.ps1 | iex`
-2. **Deploy local infrastructure** (D:\ drive):
-   - `IcyCache` → `cd D:\IcyCache && docker compose up -d` (port 8080)
-   - `OmniRoute` → `cd D:\OmniRoute && docker compose up -d` (port 20128)
-   - `Loom` / `Icy-Loom` → `cd D:\Icy-Loom && ...` (ports 8150–8153)
-   - `Qdrant` → `docker run -p 6333:6333 qdrant/qdrant`
-   - `LM Studio` → Load `qwen3-embedding-4b` on port 1234
-3. **Import this config** — copy `config.yaml` structure, adapt paths, set `.env` secrets
-4. **Enable auto-load skills**: `master-prompt`, `loom-context-cache`
+1. **Install Hermes** (Windows): `irm https://hermes.nousresearch.com/install.ps1 | iex` (or git install under `%LOCALAPPDATA%\hermes\hermes-agent`)
+2. **Deploy active local services** (on demand):
+   - `OmniRoute` → port `20128` (delegation / multi-provider router)
+   - `Qdrant` → port `6333` / `16333` (`hermes_qwen3_memory` vector store)
+   - `LM Studio` → port `1234` (`text-embedding-qwen3-embedding-4b` for Qdrant + last-resort CPU fallback)
+3. **Configure `config.yaml` & `.env`** — set free-tier provider keys in `.env`, configure `fallback_providers`, keep MCP servers pruned to only what you actively need
+4. **Enable auto-load skills**: `master-prompt`, `always-on`
 
 ---
 
 ## 📈 Live Dashboards & Monitoring
 
-| Service | Endpoint | Purpose |
-|---------|----------|---------|
-| IcyCache | `http://127.0.0.1:8080/health` | Cache hit rate, upstream latency |
-| OmniRoute | `http://127.0.0.1:20128/health` | Provider status, model catalog |
-| Icy-Loom Admin | `http://127.0.0.1:8153/api/context/stats` | Context chunks, sessions, cache stats |
-| Qdrant | `http://127.0.0.1:6333/collections/hermes_qwen3_memory` | Vector collection (2560-dim, 937 pts) |
-| Hermes Gateway | `bin\hermes.exe gateway status` | Scheduled task `Hermes_Gateway` |
+| Service | Endpoint / Command | Purpose |
+|---------|--------------------|---------|
+| Hermes Gateway | `http://127.0.0.1:8642/health` / `bin\hermes.exe gateway status` | Scheduled task `Hermes_Gateway` |
+| OmniRoute | `http://127.0.0.1:20128/health` | Delegation router (`hermes-free`) |
+| Qdrant | `http://127.0.0.1:16333` (or `:6333`) | Vector memory (`hermes_qwen3_memory`, 2560-dim) |
+| LM Studio | `http://127.0.0.1:1234/v1` | Embeddings + last-resort local fallback |
+| Windows Tasks | `Hermes_Gateway`, `Hermes-Liveness`, `Hermes-Weekly-Backup`, `HermesChromeOrphanReaper` | Background health, backup, orphan cleanup |
 
 ---
 
 ## 🔄 Maintenance Notes
 
-- **Cron pins**: Prefer `--unpin` (gateway default routing). Pinned Vertex/Gemini models fail silently.
-- **Nous free models**: Dynamic list — verify before routing. Avoid `stepfun/step-3.7-flash:free`.
-- **Loom/Osiris**: Mandatory continuous use. `osiris_plan` at task start, `osiris_observe` per payload >120 tokens, `osiris_checkpoint` at end. `icyloom ctx_store` per output >100 tokens.
-- **Python toolchain**: `curl_cffi` requires `py -3.12` (broken on 3.14+). Windows paths: `cmd /c rmdir /s /q`, not `rm -rf`.
-- **Config edits**: Never hand-edit `config.yaml` — use `hermes config set KEY VAL` (JSON for arrays).
-- **Skill index**: Truncated to 60-char descriptions (−69% tokens). Rebuild with `skill-retrieval` plugin after bulk changes.
+- **Cron pins**: Prefer `--unpin` (gateway default routing). Pinned cloud models break silently when removed from free catalogs.
+- **MCP hygiene**: Keep only actively used MCP servers enabled (`8/78`) to avoid bloating system prompts and RAM on a 32 GB CPU-only host.
+- **Context discipline**: Rely on native `compression` (`micro_compact`, `prepare_ahead`, `tail_mode: lean`), `prompt_caching: 1h`, and `tool_budget` (`8,000` chars) instead of heavy external proxy stacks.
+- **Python toolchain**: `curl_cffi` and compiled `.exe` scripts require `py -3.12` (Hermes runtime itself runs on Python `3.14.9`).
+- **Config edits**: Prefer `hermes config set KEY VAL` over hand-editing `config.yaml`, and always keep a timestamped `.bak`.
+- **Retired stack**: Do not re-enable `IcyCache`, `IcyLoom`, or `Osiris` (legacy profiles `coder` / `researcher` remain frozen until memory cleanup).
 
 ---
 
@@ -218,12 +232,12 @@ This is a **documentation repository** — not a runnable installer. To replicat
 
 | Date | Change |
 |------|--------|
+| 2026-12-02 | **Living project refresh (`v0.23.5`)**: retired `IcyCache`/`IcyLoom`/`Osiris`, pruned MCP to `8/78` active, documented `config.yaml` v54 context/guardrail optimizations, `11` cron jobs, `584` sessions (`838.9M` tokens) — see [docs/09](docs/09-update-optimizations-2026-12-02.md) |
+| 2026-11-28 | Repository hygiene (full gitleaks scan, history sanitisation, push protection) & unified MLKBLK banner v5 |
 | 2026-11-04 | Setup operations: versioned setup (redacted), weekly backup (Mon 03:00), 3 profiles + Kanban, 5-min liveness alert — see [docs/08](docs/08-setup-ops-2026-11-04.md) |
 | 2026-11-03 | README refreshed: `At a glance` summary on top, snapshot date made explicit |
-| 2026-11-01 | Repository created, dual-indexed (Loom + Qdrant), all figures verified |
-| 2026-10-31 | IcyLoom cache-hit bug fixed (commit 4cd5617) — 137 tests green |
-| 2026-10-31 | Skills index optimized: 70,234 → ~22,000 tokens |
-| 2026-10-31 | Memory hygiene consolidated (MEMORY/USER/SOUL/SCORECARD) |
+| 2026-11-01 | Repository created, baseline figures verified |
+| 2026-10-31 | Skills index optimized: 70,234 → ~22,000 tokens; memory hygiene consolidated |
 
 ---
 
@@ -233,9 +247,7 @@ This is a **documentation repository** — not a runnable installer. To replicat
 
 - GitHub: [@MlkBlk-IT](https://github.com/MlkBlk-IT)
 - Primary channel: Telegram
-- Budget: $0 (free tiers only, LM Studio strictly last fallback)
-
-Built tools: **Loom** (MCP Context-Cache), **IcyCache** (LLM response cache), **ViaRoma**, **LoFT**, **Mcp-QadGraph**, **OpenClaw**, **Lab-SRV1**, **Osiris**.
+- Budget: `$0` (free tiers only, LM Studio strictly last fallback)
 
 ---
 
@@ -247,8 +259,8 @@ Code/Config snippets: MIT — use, adapt, deploy.
 ---
 
 <p align="center" style="color: #17A398; font-size: 0.9rem;">
-  Verified from live installation • No invented metrics • Read-only inspection only
+  Living documentation • Verified from live installation (2026-12-02) • Read-only inspection only
 </p>
 <p align="center" style="color: #16233A;">
-  <strong>Hermes Environment — Complete Technical Documentation</strong>
+  <strong>Hermes Environment — Living Technical Documentation</strong>
 </p>

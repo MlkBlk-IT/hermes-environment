@@ -1,140 +1,73 @@
 # Chapter 6 — Cron Jobs & Sessions
 
-## 6.1 Cron Jobs
+> Verified from live host: **2026-12-02** (`cron/jobs.json` + read-only SQL on `state.db`).
 
-The Hermes installation runs **7 cron jobs** defined in `cron/jobs.json`. Six are enabled; one is disabled.
+## 6.1 Cron Jobs (11 Active)
+
+The Hermes installation runs **11 cron jobs** defined in `cron/jobs.json` — **all 11 enabled** (up from 7 total / 6 enabled in November).
 
 ### Job Inventory
 
-| # | Name | Schedule | Enabled | Completions | Last Status | Script/Agent |
-|---|------|----------|---------|-------------|-------------|--------------|
-| 1 | nous-expiry-watch | `0 9 * * *` (daily 9 AM) | Yes | 25 | ok | `ze_cron_expiry.py` |
-| 2 | Morning briefing | `0 8 * * *` (daily 8 AM) | Yes | 27 | ok | Agent (no script) |
-| 3 | Daily AI & Models Intelligence Brief | `0 7 * * *` (daily 7 AM) | Yes | 26 | ok | Agent (no script) |
-| 4 | Health check | `*/5 * * * *` (every 5 min) | Yes | 493 | ok | `health_check.py` |
-| 5 | Quota check | `0 * * * *` (hourly) | **No** | 9 | ok | `quota_check.py` |
-| 6 | Daily summary | `0 8 * * *` (daily 8 AM) | Yes | 5 | ok | `daily_summary.py` |
-| 7 | Check Nous free models daily | `0 9 * * *` (daily 9 AM) | Yes | 0 | (none) | Agent (no script) |
+| # | Name | Schedule | Enabled | State | Last Status |
+|---|---|---|---|---|---|
+| 1 | `Daily AI & Models Intelligence Brief` | `0 7 * * *` (daily 07:00) | Yes | `scheduled` | *(pending next run)* |
+| 2 | `model-sentinel` | `0 7,19 * * *` (07:00 & 19:00) | Yes | `scheduled` | `ok` |
+| 3 | `Morning briefing` | `0 8 * * *` (daily 08:00) | Yes | `scheduled` | *(pending next run)* |
+| 4 | `Daily summary` | `15 8 * * *` (daily 08:15) | Yes | `scheduled` | `ok` |
+| 5 | `nous-expiry-watch` | `30 9 * * *` (daily 09:30) | Yes | `scheduled` | `ok` |
+| 6 | `ai-events-montreal-free` | `30 10 * * *` (daily 10:30) | Yes | `scheduled` | `ok` |
+| 7 | `Quota check` | `0 * * * *` (hourly) | Yes | `scheduled` | `ok` |
+| 8 | `Gateway liveness watchdog` | `*/10 * * * *` (every 10 min) | Yes | `scheduled` | `ok` |
+| 9 | `Nous OAuth probe (6h)` | `0 */6 * * *` (every 6 hours) | Yes | `scheduled` | `ok` |
+| 10 | `Dream nocturne` | `30 3 * * *` (daily 03:30) | Yes | `scheduled` | *(pending next run)* |
+| 11 | `Optimisation hebdo` | `0 4 * * 0` (Sunday 04:00) | Yes | `scheduled` | *(pending next run)* |
 
-### Job Details
+### Cron Policy & Evolution
+- **Unpinned routing**: Cron jobs use gateway default routing + fallback chain rather than hardcoded single models, avoiding silent failures when free-tier models rotate out.
+- **Staggered schedules**: Morning jobs were staggered (`07:00`, `08:00`, `08:15`, `09:30`, `10:30`) to avoid simultaneous RAM/CPU spikes on the Latitude 5420.
+- **Self-maintenance**: Added `Dream nocturne` (nightly memory/maintenance consolidation) and `Optimisation hebdo` (weekly Sunday optimization pass), plus `model-sentinel` and `Nous OAuth probe (6h)`.
 
-#### nous-expiry-watch (ID: 7cbcc5364bfc)
-- **Purpose:** Monitors Nous Research free model availability and expiry.
-- **Schedule:** Daily at 9:00 AM.
-- **Last run:** 2026-10-31 09:01:00 EDT
-- **Last failure:** 2026-10-27 09:00:47 — Script exited with code 1 (traceback in tools directory).
-- **Model:** Unpinned (uses gateway default routing).
-
-#### Morning briefing (ID: d5f12052e070)
-- **Purpose:** Daily morning summary and task overview.
-- **Schedule:** Daily at 8:00 AM.
-- **Last run:** 2026-10-31 08:04:01 EDT
-- **Last failure:** 2026-10-30 11:15:26 — RuntimeError: HTTP 404: Model 'gemini/gemini-3.7-flash' not found. (Model was removed from provider catalog.)
-
-#### Daily AI & Models Intelligence Brief (ID: 151ab57905e9)
-- **Purpose:** Daily intelligence report on AI and model developments.
-- **Schedule:** Daily at 7:00 AM.
-- **Last run:** 2026-10-31 07:06:31 EDT
-- **Last failure:** 2026-10-28 08:08:43 — RuntimeError: No reply (all providers in fallback chain failed).
-
-#### Health check (ID: 3b34a1d5f7a9)
-- **Purpose:** System health monitoring (gateway, providers, MCP servers).
-- **Schedule:** Every 5 minutes.
-- **Last run:** 2026-10-31 20:35:58 EDT
-- **Last failure:** 2026-10-31 18:15:57 — Script exited with code 1 (unhealthy status detected).
-- **Completion count:** 493 (highest of all jobs, reflecting 5-minute frequency).
-
-#### Quota check (ID: 5eb89ac61c24)
-- **Purpose:** Tracks API quota usage across providers.
-- **Schedule:** Hourly.
-- **Status:** **Disabled.**
-- **Last run:** 2026-10-26 20:00:30 EDT (before disabling).
-- **Completions:** 9.
-
-#### Daily summary (ID: 8aca73a726b2)
-- **Purpose:** Daily activity summary.
-- **Schedule:** Daily at 8:00 AM.
-- **Last run:** 2026-10-31 08:00:59 EDT
-- **Completions:** 5.
-
-#### Check Nous free models daily (ID: 1e4cc03c0dfb)
-- **Purpose:** Checks available free models from Nous Research.
-- **Schedule:** Daily at 9:00 AM.
-- **Last run:** None (never executed yet).
-- **Completions:** 0.
-
-### Cron Model Policy
-
-All cron jobs use **unpinned model routing** — they use the gateway's default model routing (fallback hermes-free + OmniRoute) rather than being pinned to a specific model. This policy was adopted after observing that pinned models (e.g., `vertex/gemini`) fail when those models become unavailable, causing job failures. The unpinned approach ensures resilience through the fallback chain.
-
-## 6.2 Sessions
+## 6.2 Sessions (`state.db`)
 
 ### Overview
 
-The `state.db` database contains **177 sessions** with **58,242 messages**. All sessions are active (archived = 0).
+The `state.db` database (`1,196,097,536` bytes / `~1.19 GB`) contains **584 sessions** (`516` archived, `68` active) and **148,481 messages** spanning **`2026-10-03 → 2026-12-02`** (60 days of active use).
 
 ### Sessions by Source
 
-| Source | Count | Percentage |
-|--------|-------|------------|
-| local | 99 | 55.9% |
-| cron | 37 | 20.9% |
-| oneshot | 20 | 11.3% |
-| gui | 10 | 5.6% |
-| telegram | 8 | 4.5% |
-| desktop | 2 | 1.1% |
-| cli | 1 | 0.6% |
-| **Total** | **177** | **100%** |
+| Source | Count | Share |
+|---|---|---|
+| `local` | 242 | 41.4% |
+| `cron` | 166 | 28.4% |
+| `oneshot` | 72 | 12.3% |
+| `subagent` | 25 | 4.3% |
+| `telegram` | 24 | 4.1% |
+| `gui` | 21 | 3.6% |
+| `api_server` | 18 | 3.1% |
+| `kanban` | 12 | 2.1% |
+| `cli` | 2 | 0.3% |
+| `desktop` | 2 | 0.3% |
+| **Total** | **584** | **100%** |
 
-### Token Consumption
+### Token Consumption (Lifetime)
 
-| Metric | Value |
-|--------|-------|
-| Total tokens | 287,216,338 |
-| Input tokens | 276,999,011 |
-| Output tokens | 9,383,612 |
-| Reasoning tokens | 833,715 |
-| Average tokens/session | 1,622,805 |
-| Average messages/session | 329 |
+| Metric | Value (`2026-11-02`) | Value (`2026-12-02`) |
+|---|---|---|
+| Total tokens | 287,216,338 | **838,861,205** |
+| Input tokens | 276,999,011 | **809,185,301** |
+| Output tokens | 9,383,612 | **26,418,749** |
+| Reasoning tokens | 833,715 | **3,257,155** |
+| Avg tokens / session | 1,622,805 | **1,436,406** |
+| Avg messages / session | 329 | **254** |
 
-### Session Timeline
-
-- **First session epoch:** 1791025206 (October 10, 2026)
-- **Last session epoch:** 1793493449 (October 31, 2026)
-- **Span:** 21 days of active use
-
-### Session Storage
-
-The `state.db` SQLite database is 419,528,704 bytes (~400 MB). It stores:
-- `sessions` — Session metadata (source, timestamps, token counts, message counts)
-- `messages` — Full message history with token counts
-- `messages_fts` — Full-text search index over messages
-- `session_model_usage` — Per-session, per-model token breakdown
-- `system_prompts` — System prompt storage
-- `gateway_heartbeats` — Gateway health check records
-- `gateway_routing` — Gateway routing decisions
-- `worker_executions` — Worker process execution records
-- `async_delegations` — Async task delegation records
-- `conversation_generations` — Generation metadata
-- `delivery_obligations` — Message delivery tracking
-- `session_admissions` — Session admission control
-- `session_turn_leases` — Turn lease management
-- `compression_locks` — Context compression locks
-- `runtime_epoch` — Runtime epoch tracking
-- `schema_version` — Database schema version
-- `state_meta` — State metadata
-- `hosted_room_*` — Hosted room tables (multiple)
+> Notice the drop in average tokens/session (`1.62M → 1.44M`) and messages/session (`329 → 254`) as context compression (`micro_compact`), MCP pruning (`8/78`), and session archiving took effect.
 
 ## 6.3 Gateway Status
 
-The Hermes gateway runs as a Windows Scheduled Task named `Hermes_Gateway`.
-
 | Property | Value |
-|----------|-------|
-| Task name | Hermes_Gateway |
-| Status | Ready |
-| Process ID | 19324 |
-| Last run time | 2026-10-31 20:17:24 |
-| Last run result | 0 (success) |
-
-The gateway is the local API endpoint that receives model requests from the Hermes agent and routes them through the provider chain. It manages rate limiting, fallback, and circuit breaker logic.
+|---|---|
+| Task name | `Hermes_Gateway` |
+| Status | `Ready` / Process running (PID `18048` at inspection) |
+| Last run time | `2026-12-02 00:57:47` |
+| Last run result | `0` (success) |
+| Shared listener | `http://127.0.0.1:8642` |

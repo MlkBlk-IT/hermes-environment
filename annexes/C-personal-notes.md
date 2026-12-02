@@ -1,71 +1,41 @@
-# Annex C — Personal Notes & Configuration Rationale
+# Annex C — Personal Notes, Rationale & Lessons Learned
 
 ## C.1 User Profile
 
 - **Identity:** Malik, Montreal, student in DEP informatique at EMICA (graduation October 2027)
 - **Role:** Freelance IT/Cloud Security
-- **GitHub:** mlkblk-it
-- **Skill level:** Autodidact, advanced — prefers direct technical details, no simplification
+- **GitHub:** `mlkblk-it`
+- **Approach:** Build, test, measure, break, optimize, and learn in public — keeping only what proves its value in real daily use.
 
-## C.2 Hardware Constraints
+## C.2 Hardware & Budget Constraints
 
-The host machine is a Dell Latitude 5420 with an Intel i7-1185G7 processor and 32 GB RAM. The integrated Intel Iris Xe GPU has 0 VRAM, meaning all local inference is CPU-only. This constrains the choice of local models and makes LM Studio the last-resort fallback to preserve system resources.
+- **Host:** Dell Latitude 5420, Intel i7-1185G7, 32 GB RAM, Intel Iris Xe (**0 VRAM**, CPU-only). Hard operational RAM target: ~35%.
+- **Budget:** `$0` — free-tier cloud providers + ordered 84-route fallback chain + local LM Studio strictly as last resort and for embeddings.
 
-## C.3 Budget Constraint
+## C.3 Evolution & Configuration Rationale
 
-The user operates on a $0 budget — only free-tier models are used. No paid models are ever used. This constraint drives the multi-provider fallback architecture: when one free provider's quota is exhausted or the model is removed, the chain falls back to the next available free provider, ultimately terminating at LM Studio (local, free).
+### Why `IcyCache`, `IcyLoom`, and `Osiris` Were Retired
+Building custom local middleware (`IcyCache` proxy, `IcyLoom` context drawer, `Osiris` tracker) was an invaluable learning phase. Once Hermes `v0.23.5` matured with native `prompt_caching` (`1h`), `compression` (`micro_compact`, `prepare_ahead`, `tail_mode: lean`), `tool_budget`, `tool_loop_guardrails`, and `agent-checkpoint`, retiring the custom proxy/MCP stack cut moving parts, eliminated 400→502 proxy stalls, and reduced RAM overhead.
 
-## C.4 Configuration Decisions
+### Why MCP Was Pruned (`78 → 8` Active)
+Every active MCP server injects tool definitions into the context window and consumes local memory. Disabling 70 rarely-used servers while keeping their declarations in `config.yaml` gives the best of both worlds: lean daily prompts and instant re-activation when a specific task needs them.
 
-### Why Unpinned Cron Models
-Cron jobs use unpinned model routing (gateway default) rather than being pinned to a specific model. This decision was made after observing that pinned models (e.g., `vertex/gemini`) fail when those models become unavailable, causing job failures. The unpinned approach ensures resilience through the fallback chain.
+### Why Unpinned Cron Models & Staggered Schedules
+Pinned cloud models fail silently when free catalogs rotate. Unpinned gateway routing + the 84-route fallback chain keeps the 11 cron jobs resilient, while staggering morning jobs prevents CPU/RAM spikes.
 
-### Why IcyCache as Entry Point
-IcyCache sits at the entry of the model routing chain to cache LLM responses by SHA256 hash. This reduces API calls to cloud providers, saving quota and latency. The user's goal is maximizing cache hits and minimizing misses.
+### Why `coder` and `researcher` Profiles Are Frozen
+On `2026-11-27`, an audit found 82 stale references to retired `IcyLoom`/`Osiris`/`IcyCache` tooling inside their `USER.md`/`MEMORY.md` files. Freezing them prevents legacy instructions from polluting active sessions until they are cleanly rebuilt.
 
-### Why LM Studio Last
-LM Studio is CPU-only and consumes RAM. Placing it last in the fallback chain ensures it is only used when all cloud providers fail, preserving system resources for the agent's primary workload.
+## C.4 Known Issues & Workarounds
 
-### Why Context Caching (Loom)
-Loom provides lossless context storage with semantic search, achieving 94-98% token economy on large outputs. This allows the agent to offload context from the prompt window to local storage, reducing token consumption and cost.
+- **`curl_cffi` on Python 3.14+:** Hermes runtime runs on Python `3.14.9`, but standalone scripts using `curl_cffi` or compiled `.exe` builds must explicitly use `py -3.12`.
+- **LM Studio MCP Reload:** LM Studio only reloads MCP config at startup; restart after config changes.
+- **Qdrant Embedding Dimension Mismatch:** `find_embedding_model()` in `hermes_qdrant_mcp.py` is patched to prefer `qwen3` (2560-dim) over smaller 384-dim models.
+- **Orphaned Chrome Processes:** Automated via `HermesChromeOrphanReaper` Windows scheduled task.
 
-### Why Dual Indexing (Loom + Qdrant)
-The user's "INDEXE TOUT" directive requires dual indexing: Loom for exact context retrieval (chunk_id references) and Qdrant for semantic vector search. Both systems use the same source text, with metadata linking Loom chunk_ids to Qdrant entries for bidirectional traceability.
+## C.5 Standing Operating Principles
 
-## C.5 Known Issues & Workarounds
-
-### curl_cffi on Python 3.14+
-`curl_cffi` lacks a `_cffi_backend` wheel on Python 3.14+. Must use `py -3.12` explicitly. Venv creation: `py -3.12 -m venv .venv`.
-
-### Hermes Connector Port Mismatch
-The Chrome extension points to port 18767 by default, but the Hermes Connector broker runs on port 8767. This mismatch causes handshake failures. Correction requires manual changes in the Chrome sidebar (not programmatically modifiable).
-
-### LM Studio MCP Reload
-LM Studio only reloads `mcp.json` at startup. After patching an MCP server configuration, LM Studio must be restarted for changes to take effect.
-
-### Qdrant Embedding Dimension Mismatch
-The `find_embedding_model()` function in `hermes_qdrant_mcp.py` is patched to prefer "qwen3" models. Without this patch, a 384-dim model is selected, causing a dimension mismatch with the 2560-dim Qdrant collection.
-
-### IcyCache 502 Block
-After a 400 error from an upstream provider, IcyCache can enter a state where it returns 502 for subsequent requests. A direct call to `:1234` (LM Studio) resets this state.
-
-## C.6 User Communication Style
-
-The user communicates literally and directly. Caps and profanity signal frustration (not aggression). The agent must:
-- Execute exactly what is asked, word for word
-- No initiative, no interpretation, no "helpful" extras
-- Direct questions get one-sentence answers
-- No unsolicited opinions or recommendations
-- Verbosity is a failure signal
-
-## C.7 Agent Operating Principles
-
-The agent operates under the following standing principles (from `master-prompt` skill):
-
-1. **Truth > confidence** — Never invent commands, flags, paths, outputs, or capabilities.
-2. **Evidence > assumption** — Verify claims via docs, inspection, source, or execution.
-3. **Execution > discussion** — If authorized and tools exist, act immediately.
-4. **Safety > speed** — Protect data, credentials, availability, and rollback paths.
-5. **No theater** — No fake progress, hype, filler, or unsupported success claims.
-
-The workflow follows: Clarify → Inspect (read-only) → Decide → Execute (authorized) → Verify → Report.
+1. **Truth > confidence** — Never invent commands, flags, paths, outputs, or metrics.
+2. **Evidence > assumption** — Verify claims via live read-only inspection or execution.
+3. **Safety > speed** — Backups before edits, zero leaked secrets, reversible changes.
+4. **Iterate & simplify** — Measure what works, prune what adds bloat, document the delta.

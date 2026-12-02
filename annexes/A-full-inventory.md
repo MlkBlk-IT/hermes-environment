@@ -1,139 +1,100 @@
 # Annex A — Full Inventory
 
+> Verified from live host: **2026-12-02** (`Hermes Agent v0.23.5`, `config.yaml` v54).
+
 ## A.1 Configuration File
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | Path | `C:\Users\Tech\AppData\Local\hermes\config.yaml` |
-| Lines | 3,318 |
-| Size | 117,592 bytes |
-| Config version | 51 |
-| Top-level sections | 31 |
+| Lines | `4,734` |
+| Size | `160,828` bytes |
+| Config version | `54` |
+| Top-level sections | `50` |
 
-### Key Section Line Offsets
+## A.2 Providers (15)
 
-| Section | Line |
-|---------|------|
-| `mcp_servers` | 383 |
-| `model` | 1024 |
-| `plugins` | 1068 |
-| `providers` | 1107 |
-| `skills` | 3284 |
+1. `cloudflare`
+2. `copilot`
+3. `groq`
+4. `huggingface`
+5. `kilo`
+6. `llm7io`
+7. `lmstudio`
+8. `mistral-custom`
+9. `nous`
+10. `nvidia`
+11. `ollama`
+12. `omniroute`
+13. `openrouter`
+14. `ovhcloud`
+15. `vertex`
 
-## A.2 Providers (19)
+## A.3 MCP Servers (`8` Active / `70` Disabled — `78` Declared)
 
-1. icycache
-2. cerebras
-3. cloudflare
-4. copilot
-5. google-aistudio
-6. groq
-7. huggingface-custom
-8. kilo
-9. kilo-custom
-10. llm7io
-11. lmstudio
-12. mistral-custom
-13. nous
-14. nvidia
-15. ollama
-16. omniroute
-17. openrouter
-18. openrouter-custom
-19. vertex
+- **Active (8):** `ai_stack_github`, `apify`, `context7`, `craft-anything`, `desktopcommander`, `pwsh`, `qwen-chroma`, `windows-mcp`
+- **Disabled (70):** See [Chapter 3](../docs/03-mcp-servers.md) for the complete list.
 
-## A.3 MCP Servers (58 named)
+## A.4 Plugins (`34` Enabled / `48` Disabled)
 
-The `mcp_servers` block in `config.yaml` spans 85 config lines and defines 58 named servers across approximately 126 entries. See Chapter 3 for the full server inventory and categorization.
+- **Enabled (34):** `advanced-delegation`, `advisor`, `agent-checkpoint`, `agent-run-debugger`, `agent-station`, `antigravity-subscription-directsdk`, `apify`, `aux-ledger`, `chrome-profiles`, `context-audit`, `crew`, `disk-cleanup`, `escalation-governor`, `foreman`, `github-copilot`, `hermes-connector/hermes-plugin`, `hermes-security-audit`, `hermes-windows-eventlog`, `homeassistant`, `mcp-serve`, `memory-wiki`, `quota`, `rtk-rewrite`, `security-guidance`, `shodan`, `skill-integrity`, `skill-retrieval`, `telegram_dashboard_probe`, `tokenwatch`, `toolrecall-light`, `turn-usage`, `vaultknox`, `vt-check`, `web/ddgs`
+- **Plugin entries (5):** `.hermes-connector-previous-...`, `qwen-chroma-auto`, `qwen-chroma-auto@user`, `turn-usage`, `advisor`
+- **Disabled (48):** See [Chapter 5](../docs/05-skills-plugins.md).
 
-**Local servers:** loom, icycache, omniroute, qwen-chroma, pwsh, filesystem, sqlite, markitdown, time
+## A.5 Cron Jobs (11 — All Enabled)
 
-## A.4 Plugins
-
-### Active (26+)
-
-agent-ledger, anysearch, approval-ledger, aux-ledger, context-audit, disk-cleanup, hermes-connector, hermes-labyrinth, hermes-memory-ui, hermes-newswire, hermes-plugin-guard, hermes-resetwatch, hermes-rss, hermes-security-audit, hermes-tailscale, memory, memory-wiki, prompt-optimizer, quota, qwen-chroma-auto, rea, shodan, skill-integrity, skill-retrieval, snyk, tokenwatch, turn-usage
-
-### Disabled (12)
-
-cron_providers/chronos, hermes-memory-ui, hermes-resetwatch, hermes-rss, hermes-tailscale, memory-wiki, prompt-optimizer, security-guidance, teams_pipeline, turn-usage
-
-## A.5 Cron Jobs (7)
-
-| # | Name | ID (short) | Schedule | Enabled | Completions |
-|---|------|-----------|----------|---------|-------------|
-| 1 | nous-expiry-watch | 7cbcc5364bfc | 0 9 * * * | Yes | 25 |
-| 2 | Morning briefing | d5f12052e070 | 0 8 * * * | Yes | 27 |
-| 3 | Daily AI & Models Intelligence Brief | 151ab57905e9 | 0 7 * * * | Yes | 26 |
-| 4 | Health check | 3b34a1d5f7a9 | */5 * * * * | Yes | 493 |
-| 5 | Quota check | 5eb89ac61c24 | 0 * * * * | No | 9 |
-| 6 | Daily summary | 8aca73a726b2 | 0 8 * * * | Yes | 5 |
-| 7 | Check Nous free models daily | 1e4cc03c0dfb | 0 9 * * * | Yes | 0 |
+| # | Name | Schedule | Enabled | State |
+|---|---|---|---|---|
+| 1 | `Daily AI & Models Intelligence Brief` | `0 7 * * *` | Yes | `scheduled` |
+| 2 | `model-sentinel` | `0 7,19 * * *` | Yes | `scheduled` |
+| 3 | `Morning briefing` | `0 8 * * *` | Yes | `scheduled` |
+| 4 | `Daily summary` | `15 8 * * *` | Yes | `scheduled` |
+| 5 | `nous-expiry-watch` | `30 9 * * *` | Yes | `scheduled` |
+| 6 | `ai-events-montreal-free` | `30 10 * * *` | Yes | `scheduled` |
+| 7 | `Quota check` | `0 * * * *` | Yes | `scheduled` |
+| 8 | `Gateway liveness watchdog` | `*/10 * * * *` | Yes | `scheduled` |
+| 9 | `Nous OAuth probe (6h)` | `0 */6 * * *` | Yes | `scheduled` |
+| 10 | `Dream nocturne` | `30 3 * * *` | Yes | `scheduled` |
+| 11 | `Optimisation hebdo` | `0 4 * * 0` | Yes | `scheduled` |
 
 ## A.6 Skills
 
 | Property | Value |
-|----------|-------|
-| Total SKILL.md files | 876 |
+|---|---|
+| Total `SKILL.md` files | `961` (`257` top-level dirs) |
 | Skills directory | `C:\Users\Tech\AppData\Local\hermes\skills` |
-| Auto-load skills | master-prompt, loom-context-cache |
-| Index tokens (optimized) | ~22,000 |
-| Index optimization date | 2026-10-31 |
+| Auto-load skills | `master-prompt`, `always-on` |
 
-## A.7 Sessions
+## A.7 Sessions (`state.db`)
 
 | Property | Value |
-|----------|-------|
-| Total sessions | 177 |
-| Total messages | 58,242 |
-| Total tokens | 287,216,338 |
-| Archived sessions | 0 |
-| state.db size | 419,528,704 bytes (~400 MB) |
+|---|---|
+| Total sessions | `584` (`516` archived, `68` active) |
+| Total messages | `148,481` |
+| Total tokens | `838,861,205` (`809.2M` in / `26.4M` out / `3.3M` reasoning) |
+| Span | `2026-10-03 → 2026-12-02` |
+| `state.db` size | `1,196,097,536` bytes (`~1.19 GB`) |
 
-## A.8 Gateway
-
-| Property | Value |
-|----------|-------|
-| Scheduled task | Hermes_Gateway |
-| Status | Ready |
-| PID | 19324 |
-| Last run | 2026-10-31 20:17:24 |
-| Last result | 0 (success) |
-
-## A.9 Model Routing
+## A.8 Gateway & Scheduled Tasks
 
 | Property | Value |
-|----------|-------|
-| API mode | chat_completions |
-| Default provider | vertex |
-| Key env | HERMES_CUSTOM_OMNIROUTE_API_KEY |
-| Switch context confirm tokens | 50,000 |
-| Model aliases | qwen-max, qwen-plus, qwen-turbo |
-| Last-resort fallback | lmstudio (port 1234, CPU-only) |
+|---|---|
+| Runtime | `Hermes Agent v0.23.5` (Python `3.14.9`) |
+| Main task | `Hermes_Gateway` (`Ready`, running on `:8642`) |
+| Supporting tasks | `Hermes-Liveness`, `Hermes-Weekly-Backup`, `HermesChromeOrphanReaper`, `Hermes_Gateway_RestartOnce` |
+| Profiles | `coder` & `researcher` **FROZEN** (`2026-11-27`) |
 
-## A.10 Agent Settings
+## A.9 Model Routing, Compression & Guardrails
 
 | Property | Value |
-|----------|-------|
-| Mode | smart |
-| Max turns | 40 |
-| Reasoning effort | low |
-| Timeout | 500 |
-| Write approval | false |
-| Inline shell | false |
-| Guard agent created | true |
-| Destructive slash confirm | false |
-| Background review | (enabled) |
-| Idle compact after seconds | 1800 |
-| Proactive prune tokens | 0 |
-| Cloud provider | nous |
-| Restrict evaluate | true |
-| Use real profile | true |
-
-## A.11 Security Settings
-
-| Property | Value |
-|----------|-------|
-| Allow private URLs | true |
-| Protected instruction files | true |
-| Redact secrets | *** |
+|---|---|
+| Default model / provider | `deepseek-ai/deepseek-v4.1-flash-maas` via `vertex` (`chat_completions`) |
+| Fallback chain | `84` ordered `fallback_providers` (`min_switch_reset_seconds: 60`) |
+| Prompt caching | `cache_ttl: 1h` |
+| Compression | `micro_compact: true` (every 2 turns), `prepare_ahead: true`, `tail_mode: lean`, `target_ratio: 0.25`, `threshold: 0.7`, `proactive_prune_min_result_chars: 6000` |
+| Delegation | `hermes-free` via `omniroute` (`max_concurrent_children: 4`, `max_spawn_depth: 2`) |
+| Agent limits | `max_turns: 90`, `reasoning_effort: high`, `api_max_retries: 3`, `agent_cache.idle_ttl_secs: 7200` |
+| Guardrails | `tool_budget.mcp_result_size_chars: 8000`, `tool_loop_guardrails.hard_stop_enabled: true`, `empty_response_guard: 0.25 USD` |
+| Local runtime | `enabled: false` (LM Studio `:1234` reserved for embeddings & last fallback) |
+| Hooks | `on_session_end`: `~/.hermes/agent-hooks/budget_alert.py` |
+| Security | `allow_private_urls: true`, `protected_instruction_files: true`, `redact_secrets: ***`, telemetry disabled |

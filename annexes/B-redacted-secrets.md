@@ -2,70 +2,47 @@
 
 ## B.1 Policy Statement
 
-This document adheres to a strict redaction policy. **No credential values appear anywhere in this documentation.** Every API key, token, secret, connection string, and sensitive identifier is replaced by `[REDACTED]`.
+This repository adheres to a strict zero-secret policy. **No credential values appear anywhere in this documentation.** Every API key, OAuth token, secret, cloud project/account ID, Telegram chat ID, and connection string is replaced by `[REDACTED]`.
 
 ## B.2 Redacted Items
 
-The following items have been identified in the Hermes installation and are redacted in this document:
-
-### API Key Environment Variables
+### API Key Environment Variables (Current 15-Provider Config)
 
 | Variable Name | Provider | Status |
-|---------------|----------|--------|
-| HERMES_ICYCACHE_API_KEY | icycache | [REDACTED] |
-| CEREBRAS_API_KEY | cerebras | [REDACTED] |
-| CLOUDFLARE_API_TOKEN | cloudflare | [REDACTED] |
-| COPILOT_TOKEN | copilot | [REDACTED] |
-| GOOGLE_AI_STUDIO_API_KEY | google-aistudio | [REDACTED] |
-| GROQ_API_KEY | groq | [REDACTED] |
-| HF_CUSTOM_API_KEY | huggingface-custom | [REDACTED] |
-| KILO_API_KEY | kilo | [REDACTED] |
-| KILO_CUSTOM_API_KEY | kilo-custom | [REDACTED] |
-| LLM7_API_KEY | llm7io | [REDACTED] |
-| MISTRAL_CUSTOM_API_KEY | mistral-custom | [REDACTED] |
-| NOUS_API_KEY | nous | [REDACTED] |
-| NVIDIA_API_KEY | nvidia | [REDACTED] |
-| OMNIROUTE_API_KEY | omniroute | [REDACTED] |
-| OPENROUTER_API_KEY | openrouter | [REDACTED] |
-| OPENROUTER_CUSTOM_API_KEY | openrouter-custom | [REDACTED] |
-| HERMES_CUSTOM_OMNIROUTE_API_KEY | vertex (default) | [REDACTED] |
+|---|---|---|
+| `HERMES_CUSTOM_CLOUDFLARE_API_KEY` | `cloudflare` | `[REDACTED]` |
+| `GROQ_API_KEY` | `groq` | `[REDACTED]` |
+| `HF_TOKEN` | `huggingface` | `[REDACTED]` |
+| `HERMES_CUSTOM_LLM7IO_API_KEY` | `llm7io` | `[REDACTED]` |
+| `LM_API_KEY` | `lmstudio` | `[REDACTED]` |
+| `HERMES_CUSTOM_MISTRAL_CUSTOM_API_KEY` | `mistral-custom` | `[REDACTED]` |
+| `HERMES_CUSTOM_NVIDIA_API_KEY` | `nvidia` | `[REDACTED]` |
+| `HERMES_CUSTOM_OLLAMA_API_KEY` | `ollama` | `[REDACTED]` |
+| `HERMES_CUSTOM_OMNIROUTE_API_KEY` | `omniroute` | `[REDACTED]` |
+| `OPENROUTER_API_KEY` | `openrouter` | `[REDACTED]` |
+| OAuth / `auth.json` tokens | `copilot`, `nous`, `vertex`, `kilo`, `ovhcloud` | `[REDACTED]` |
 
-### Project IDs
+### Private Identifiers & Local Tokens
 
 | Item | Status |
-|------|--------|
-| Google Cloud project_id (vertex) | [REDACTED] |
-| Cloudflare account ID | [REDACTED] |
-
-### Local Service Tokens
-
-| Item | Status |
-|------|--------|
-| OmniRoute API key | [REDACTED] |
-| IcyCache API key | [REDACTED] |
-| Qdrant API key (if configured) | [REDACTED] |
+|---|---|
+| Google Cloud `project_id` (`vertex`) | `[REDACTED]` |
+| Cloudflare `account_id` | `[REDACTED]` |
+| Telegram bot token & chat IDs | `[REDACTED]` |
+| Qdrant API key (if configured) | `[REDACTED]` |
 
 ## B.3 What Is NOT Redacted
 
-The following items are not credentials and are preserved in full:
+The following items are non-sensitive technical metadata and are preserved in full:
 
-- Provider names and base URLs (public endpoints)
-- Port numbers for local services (8080, 20128, 1234, 6333, 8767)
-- Model names and identifiers
-- Configuration keys and section names
-- File paths and directory structures
-- Cron job schedules and names
-- Session counts, message counts, and token statistics
-- Plugin and skill names
-- MCP server names and categories
+- Provider names and public API base URLs (with account/project IDs replaced by `[REDACTED]`)
+- Localhost port numbers (`8642`, `20128`, `1234`, `6333`, `16333`, `8767`)
+- Public model identifiers and fallback routing order
+- Configuration keys, section names, and non-secret tuning values
+- Cron schedules and job names
+- Aggregate session counts, message counts, and token totals
+- Skill, plugin, and MCP server names
 
 ## B.4 Verification
 
-All redaction was verified by searching the final document text for patterns matching common credential formats:
-- `sk-` prefixes
-- `Bearer` tokens
-- Hexadecimal strings longer than 20 characters
-- Base64-encoded strings longer than 40 characters
-- `password=` or `key=` or `token=` assignments
-
-No credential values were found in the final output.
+Before every commit and push, the repository is scanned for common secret patterns (`sk-`, `ghp_`, `Bearer `, GCP project IDs, long hex/base64 tokens, `password=`/`token=`/`key=` assignments) alongside GitHub secret scanning and push protection.
