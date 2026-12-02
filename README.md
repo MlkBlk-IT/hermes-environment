@@ -264,3 +264,7 @@ Code/Config snippets: MIT — use, adapt, deploy.
 <p align="center" style="color: #16233A;">
   <strong>Hermes Environment — Living Technical Documentation</strong>
 </p>
+
+---
+
+<sub>Designed & orchestrated by **Malik Belkacemi ([MlkBlk-IT](https://github.com/MlkBlk-IT))** — IT student & hybrid AI systems/product builder in Montréal (CPU-only, `$0` budget, AI-assisted & runtime-verified).</sub>
