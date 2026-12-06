@@ -15,6 +15,8 @@
   <img src="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-4AAEA0?style=for-the-badge" alt="6 Active of 79 MCP Servers"/>
   <img src="https://img.shields.io/badge/Skills-961-16233A?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/>
   <img src="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d" alt="34 Active Plugins"/>
+<a href="https://github.com/MlkBlk-IT/hermes-environment/releases"><img src="https://img.shields.io/github/downloads/MlkBlk-IT/hermes-environment/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=22c55e" alt="Downloads" /></a>
+<a href="https://github.com/MlkBlk-IT/hermes-environment"><img src="https://komarev.com/ghpvc/?username=MlkBlk-IT-hermes-environment&style=for-the-badge&color=0ea5e9&label=PAGE+VIEWS&labelColor=0b1f4d" alt="Page Views" /></a>
 </p>
 
 ---
