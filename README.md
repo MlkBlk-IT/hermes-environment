@@ -1,4 +1,4 @@
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v5.svg" width="100%" alt="MLKBLK — AI infrastructure & agent-platform builder" /></div>
+<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v8.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></div>
 
 <h1 align="center" style="color: #16233A;">Hermes Environment</h1>
 
@@ -7,16 +7,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Hermes-v0.23.6-16233A?style=for-the-badge&logo=github" alt="Hermes Agent v0.23.6"/>
-  <img src="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge" alt="Living Project"/>
-  <img src="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows" alt="Windows 11"/>
-  <img src="https://img.shields.io/badge/Local_Inference-CPU_Only-FF6B35?style=for-the-badge" alt="CPU Only"/>
+  <img src="https://img.shields.io/badge/Hermes-v0.23.6-4285f4?style=for-the-badge&logo=github&labelColor=0b1f4d" alt="Hermes Agent v0.23.6"/>
+  <img src="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge&labelColor=0b1f4d" alt="Living Project"/>
+  <img src="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows&labelColor=0b1f4d" alt="Windows 11"/>
+  <img src="https://img.shields.io/badge/Local_Inference-CPU_Only-ea4335?style=for-the-badge&labelColor=0b1f4d" alt="CPU Only"/>
   <img src="https://img.shields.io/badge/Providers-15-34a853?style=for-the-badge&labelColor=0b1f4d" alt="15 Providers"/>
-  <img src="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-4AAEA0?style=for-the-badge" alt="6 Active of 79 MCP Servers"/>
-  <img src="https://img.shields.io/badge/Skills-961-16233A?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/>
+  <img src="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-17A398?style=for-the-badge&labelColor=0b1f4d" alt="6 Active of 79 MCP Servers"/>
+  <img src="https://img.shields.io/badge/Skills-961-4285f4?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/>
   <img src="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d" alt="34 Active Plugins"/>
-<a href="https://github.com/MlkBlk-IT/hermes-environment/releases"><img src="https://img.shields.io/github/downloads/MlkBlk-IT/hermes-environment/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=22c55e" alt="Downloads" /></a>
-<a href="https://github.com/MlkBlk-IT/hermes-environment"><img src="https://komarev.com/ghpvc/?username=MlkBlk-IT-hermes-environment&style=for-the-badge&color=0ea5e9&label=PAGE+VIEWS&labelColor=0b1f4d" alt="Page Views" /></a>
+  <a href="https://github.com/MlkBlk-IT/hermes-environment/releases"><img src="https://img.shields.io/github/downloads/MlkBlk-IT/hermes-environment/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=34a853" alt="Downloads" /></a>
+  <a href="https://github.com/MlkBlk-IT/hermes-environment"><img src="https://komarev.com/ghpvc/?username=MlkBlk-IT-hermes-environment&style=for-the-badge&color=4285f4&label=PAGE+VIEWS&labelColor=0b1f4d" alt="Page Views" /></a>
 </p>
 
 ---
@@ -128,7 +128,7 @@ Hermes Agent v0.23.6 (Gateway :8642, multiplex_profiles: false)
 
 ## 🌐 Ecosystem — Built on Hermes
 
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/project-grid-v7.svg" width="100%" alt="MLKBLK-IT portfolio — HERMES flagship" /></div>
+<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/projects-map-v4.svg" width="100%" alt="MLKBLK-IT Ecosystem Map v4" /></div>
 
 Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, and documented **on this Hermes environment**.
 
@@ -155,17 +155,16 @@ Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, an
 
 ---
 
-## 🎨 Design System
+## 🎨 Design System (MLKBLK-IT v8 Unified Palette)
 
 | Token | Hex | Usage |
-|-------|-----|-------|
-| **NAVY** | `#16233A` | Primary headings, borders, code blocks |
-| **TEAL** | `#17A398` | Primary accent, links, badges, highlights |
-| **TEAL (asset)** | `#4AAEA0` | Figure accents, chart segments |
-| **RED** | `#E53E3E` | Alerts, failures, critical metrics |
-| **AMBER** | `#F6AD55` | Warnings, pending states, frozen/disabled |
-
-All figures in `assets/figures/` use this palette consistently.
+|---|---|---|
+| **NAVY (Brand)** | `#0b1f4d` | Unified banner canvas, SVG backgrounds, badge `labelColor` |
+| **BLUE** | `#4285f4` | Primary accent, Page Views telemetry, MCP & infra highlights |
+| **GREEN** | `#34a853` | Verified runtime status, Downloads telemetry, labs |
+| **AMBER** | `#fbbc04` | Flagship launches, warnings, pending/frozen states |
+| **RED** | `#ea4335` | Alerts, security boundaries, critical metrics |
+| **TEAL (Hermes)** | `#17A398` | Hermes runtime accent & baseline charts (`assets/figures/`) |
 
 ---
 
