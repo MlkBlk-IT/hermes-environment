@@ -1,73 +1,75 @@
 # Chapter 6 — Cron Jobs & Sessions
 
-> Verified from live host: **2026-12-02** (`cron/jobs.json` + read-only SQL on `state.db`).
+> Verified from live host: **2026-12-06** (`cron/jobs.json` + read-only SQL on `state.db`).
 
-## 6.1 Cron Jobs (11 Active)
+## 6.1 Cron Jobs (12 Active)
 
-The Hermes installation runs **11 cron jobs** defined in `cron/jobs.json` — **all 11 enabled** (up from 7 total / 6 enabled in November).
+The Hermes installation runs **12 cron jobs** defined in `cron/jobs.json` — **all 12 enabled** (up from 11 on `2026-12-02` after adding `job-search-weekly`).
 
 ### Job Inventory
 
-| # | Name | Schedule | Enabled | State | Last Status |
+| # | Name | Schedule | Enabled | Model Pin | Last Status (`2026-12-06`) |
 |---|---|---|---|---|---|
-| 1 | `Daily AI & Models Intelligence Brief` | `0 7 * * *` (daily 07:00) | Yes | `scheduled` | *(pending next run)* |
-| 2 | `model-sentinel` | `0 7,19 * * *` (07:00 & 19:00) | Yes | `scheduled` | `ok` |
-| 3 | `Morning briefing` | `0 8 * * *` (daily 08:00) | Yes | `scheduled` | *(pending next run)* |
-| 4 | `Daily summary` | `15 8 * * *` (daily 08:15) | Yes | `scheduled` | `ok` |
-| 5 | `nous-expiry-watch` | `30 9 * * *` (daily 09:30) | Yes | `scheduled` | `ok` |
-| 6 | `ai-events-montreal-free` | `30 10 * * *` (daily 10:30) | Yes | `scheduled` | `ok` |
-| 7 | `Quota check` | `0 * * * *` (hourly) | Yes | `scheduled` | `ok` |
-| 8 | `Gateway liveness watchdog` | `*/10 * * * *` (every 10 min) | Yes | `scheduled` | `ok` |
-| 9 | `Nous OAuth probe (6h)` | `0 */6 * * *` (every 6 hours) | Yes | `scheduled` | `ok` |
-| 10 | `Dream nocturne` | `30 3 * * *` (daily 03:30) | Yes | `scheduled` | *(pending next run)* |
-| 11 | `Optimisation hebdo` | `0 4 * * 0` (Sunday 04:00) | Yes | `scheduled` | *(pending next run)* |
+| 1 | `Daily AI & Models Intelligence Brief` | `0 7 * * *` (daily 07:00) | Yes | *(unpinned)* | `error` *(24k ctx bug — root cause fixed `14:31`)* |
+| 2 | `model-sentinel` | `0 7,19 * * *` (07:00 & 19:00) | Yes | *(unpinned)* | `ok` |
+| 3 | `Morning briefing` | `0 8 * * *` (daily 08:00) | Yes | *(unpinned)* | `error` *(24k ctx bug — root cause fixed `14:31`)* |
+| 4 | `Daily summary` | `15 8 * * *` (daily 08:15) | Yes | *(unpinned)* | `ok` |
+| 5 | `nous-expiry-watch` | `30 9 * * *` (daily 09:30) | Yes | *(unpinned)* | `ok` |
+| 6 | `ai-events-montreal-free` | `30 10 * * *` (daily 10:30) | Yes | *(unpinned)* | `error` *(24k ctx bug — root cause fixed `14:31`)* |
+| 7 | `Quota check` | `0 * * * *` (hourly) | Yes | *(unpinned)* | `ok` |
+| 8 | `Gateway liveness watchdog` | `*/10 * * * *` (every 10 min) | Yes | *(unpinned)* | `ok` |
+| 9 | `Nous OAuth probe (6h)` | `0 */6 * * *` (every 6 hours) | Yes | *(unpinned)* | `ok` |
+| 10 | `Dream nocturne` | `30 3 * * *` (daily 03:30) | Yes | `deepseek-ai/deepseek-v4.1-flash-maas` | `ok` |
+| 11 | `Optimisation hebdo` | `0 4 * * 0` (Sunday 04:00) | Yes | `deepseek-ai/deepseek-v4.1-flash-maas` | `ok` |
+| 12 | `job-search-weekly` | `0 19 * * 1` (Monday 19:00) | Yes | *(unpinned)* | *(pending first run)* |
 
-### Cron Policy & Evolution
-- **Unpinned routing**: Cron jobs use gateway default routing + fallback chain rather than hardcoded single models, avoiding silent failures when free-tier models rotate out.
-- **Staggered schedules**: Morning jobs were staggered (`07:00`, `08:00`, `08:15`, `09:30`, `10:30`) to avoid simultaneous RAM/CPU spikes on the Latitude 5420.
-- **Self-maintenance**: Added `Dream nocturne` (nightly memory/maintenance consolidation) and `Optimisation hebdo` (weekly Sunday optimization pass), plus `model-sentinel` and `Nous OAuth probe (6h)`.
+### Cron Policy & 2026-12-06 Incident Fix
+- **Root cause of the 3 Dec 6 errors:** Unpinned jobs inherited `model.default = omniroute/hermes-free`, which OmniRoute reported as `context_length: 24000` (below Hermes Agent's `64,000` minimum). Switching `model.default` to `hermes-verified-free` (`131,072` native context) resolved the guardrail failure. See [Annex D](../annexes/D-config-audit-2026-12-06.md).
+- **Staggered schedules:** Morning jobs remain staggered (`07:00`, `08:00`, `08:15`, `09:30`, `10:30`) to avoid RAM/CPU spikes on the Latitude 5420.
+- **Self-maintenance:** `Dream nocturne` (nightly 03:30) and `Optimisation hebdo` (Sun 04:00) both ran cleanly on `2026-12-06` (`ok`).
 
 ## 6.2 Sessions (`state.db`)
 
 ### Overview
 
-The `state.db` database (`1,196,097,536` bytes / `~1.19 GB`) contains **584 sessions** (`516` archived, `68` active) and **148,481 messages** spanning **`2026-10-03 → 2026-12-02`** (60 days of active use).
+The `state.db` database (`1,246,621,696` bytes / `~1.16 GiB`) contains **624 sessions** (`591` archived, `33` active) and **152,986 messages** spanning **`2026-10-03 → 2026-12-06`** (64 days of active use).
 
 ### Sessions by Source
 
 | Source | Count | Share |
 |---|---|---|
-| `local` | 242 | 41.4% |
-| `cron` | 166 | 28.4% |
-| `oneshot` | 72 | 12.3% |
-| `subagent` | 25 | 4.3% |
-| `telegram` | 24 | 4.1% |
-| `gui` | 21 | 3.6% |
-| `api_server` | 18 | 3.1% |
-| `kanban` | 12 | 2.1% |
+| `local` | 251 | 40.2% |
+| `cron` | 196 | 31.4% |
+| `oneshot` | 73 | 11.7% |
+| `subagent` | 25 | 4.0% |
+| `telegram` | 24 | 3.8% |
+| `gui` | 21 | 3.4% |
+| `api_server` | 18 | 2.9% |
+| `kanban` | 12 | 1.9% |
 | `cli` | 2 | 0.3% |
 | `desktop` | 2 | 0.3% |
-| **Total** | **584** | **100%** |
+| **Total** | **624** | **100%** |
 
 ### Token Consumption (Lifetime)
 
-| Metric | Value (`2026-11-02`) | Value (`2026-12-02`) |
-|---|---|---|
-| Total tokens | 287,216,338 | **838,861,205** |
-| Input tokens | 276,999,011 | **809,185,301** |
-| Output tokens | 9,383,612 | **26,418,749** |
-| Reasoning tokens | 833,715 | **3,257,155** |
-| Avg tokens / session | 1,622,805 | **1,436,406** |
-| Avg messages / session | 329 | **254** |
+| Metric | `2026-11-02` | `2026-12-02` | `2026-12-06` |
+|---|---|---|---|
+| Non-cache tokens (`in + out + reasoning`) | 287,216,338 | 838,861,205 | **851,684,204** |
+| Input tokens | 276,999,011 | 809,185,301 | **821,051,052** |
+| Output tokens | 9,383,612 | 26,418,749 | **27,237,267** |
+| Reasoning tokens | 833,715 | 3,257,155 | **3,395,885** |
+| Cache read tokens | — | — | **1,063,958,574** |
+| Avg non-cache tokens / session | 1,622,805 | 1,436,406 | **1,364,879** |
+| Avg messages / session | 329 | 254 | **245** |
 
-> Notice the drop in average tokens/session (`1.62M → 1.44M`) and messages/session (`329 → 254`) as context compression (`micro_compact`), MCP pruning (`8/78`), and session archiving took effect.
+> Efficiency continues to improve: average non-cache tokens/session dropped from `1.62M` (`2026-11-02`) → `1.44M` (`2026-12-02`) → **`1.36M`** (`2026-12-06`), while prompt caching absorbed **`1.064B`** cache-read tokens.
 
 ## 6.3 Gateway Status
 
 | Property | Value |
 |---|---|
 | Task name | `Hermes_Gateway` |
-| Status | `Ready` / Process running (PID `18048` at inspection) |
-| Last run time | `2026-12-02 00:57:47` |
-| Last run result | `0` (success) |
-| Shared listener | `http://127.0.0.1:8642` |
+| Status | `Running` (`http://127.0.0.1:8642/health` → `200 OK`, `version: 0.23.6`) |
+| Process PID | `11980` (at initial audit; see [docs/10](10-update-audit-addendum-2026-12-06.md) for post-fix status) |
+| Profile multiplexing | `gateway.multiplex_profiles: false` *(fixed `2026-12-06` so frozen `coder`/`researcher` profiles are not mounted)* |
+| Scale-to-zero | `idle_timeout_minutes: 5` |
