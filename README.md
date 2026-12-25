@@ -1,4 +1,4 @@
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v8.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></div>
+<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></div>
 
 <h1 align="center" style="color: #16233A;">Hermes Environment</h1>
 
@@ -137,10 +137,10 @@ Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, an
 | **HERMES environment** | [hermes-environment](https://github.com/MlkBlk-IT/hermes-environment) | This repo — living verified documentation of the runtime |
 | **Lab-SRV1** | [MlkBlk-IT/Lab-SRV1](https://github.com/MlkBlk-IT/Lab-SRV1) | Hyper-V & Windows Server security lab — AD, GPO, hardening, detection |
 | **Redmi HomeLab** | [MlkBlk-IT/Redmi-Note-10-HomeLab](https://github.com/MlkBlk-IT/Redmi-Note-10-HomeLab) | Android + Linux + eBPF + networking home lab |
-| **FocusDopa** | [MlkBlk-IT/FocusDopa-Android](https://github.com/MlkBlk-IT/FocusDopa-Android) | Android focus assistant and reminders |
+| **FocusDopa** | private | Android focus assistant and reminders |
 | **Smart RAM Booster** | [MlkBlk-IT/smart-ram-booster](https://github.com/MlkBlk-IT/smart-ram-booster) | Windows 11 RAM optimizer — native engine, real measurements |
 | **ViaRoma** | private | Full AI gateway, built solo in 16h |
-| **LoFT** | private | — |
+| **LoFT** | [MlkBlk-IT/LoFT](https://github.com/MlkBlk-IT/LoFT) | CPU-only LoRA fine-tuning lab (MIT) |
 | **Mcp-QadGraph** | [D:/](https://github.com/MlkBlk-IT) | MCP + Qdrant graph integration |
 | **IcyCache / Icy-Loom / Osiris** | archived / retired | Earlier experiments (retired from active Hermes runtime in Nov/Dec 2026) |
 
