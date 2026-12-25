@@ -1,3 +1,5 @@
+> **Hermes Environment — living technical record of a CPU-only Hermes Agent (v0.23.6) runtime: 624 sessions, 851.7M tokens (+1.06B cache), 63 fallbacks, MCP routing, Qdrant memory, Windows 11.**
+
 <div align="center"><a href="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></a></div>
 
 <h1 align="center" style="color: #16233A;">Hermes Environment</h1>
@@ -287,3 +289,17 @@ Code/Config snippets: MIT — use, adapt, deploy.
 ---
 
 <sub>Designed & orchestrated by **Malik Belkacemi ([MlkBlk-IT](https://github.com/MlkBlk-IT))** — IT student & hybrid AI systems/product builder in Montréal (CPU-only, `$0` budget, AI-assisted & runtime-verified).</sub>
+
+---
+
+## Ecosystem & Topics
+
+Part of the **[MlkBlk-IT local-first AI stack](https://github.com/MlkBlk-IT)** — CPU-only, 0 GPU, verified runtime numbers.
+
+- **[SlabLLM](https://github.com/MlkBlk-IT/SlabLLM)** `v5.1.0` — bounded-RAM NVMe MoE engine (`+30.6%` prefill, `75.90%` hit rate)
+- **[SlabStudio](https://github.com/MlkBlk-IT/AVX512-Studio)** `v6.4.1` — CPU-first Windows LLM workstation & gateway
+- **[Smart-MCP-Router](https://github.com/MlkBlk-IT/Smart-MCP-Router)** `v3.5.0` — `99.1%` MCP token savings
+- **[Unified-Memory-MCP](https://github.com/MlkBlk-IT/Unified-Memory-MCP)** `v1.0.0` — shared memory bus (`SQLite FTS5` + `Qdrant 384D`)
+- **[ACT-AI](https://github.com/MlkBlk-IT/ACT-AI)** `v3.0.0-preview` — `3,066` open-weights catalog & supply-chain audit
+
+Topics: `#local-llm` `#cpu-inference` `#zero-gpu` `#model-context-protocol` `#ai-agents` `#rag` `#open-source` `#windows` `#llama-cpp` `#gguf`
