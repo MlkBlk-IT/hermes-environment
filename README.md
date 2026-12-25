@@ -1,4 +1,4 @@
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></div>
+<div align="center"><a href="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-current.svg" width="100%" alt="MLKBLK — AI Systems Architect · Hermes Environment" /></a></div>
 
 <h1 align="center" style="color: #16233A;">Hermes Environment</h1>
 
@@ -7,14 +7,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Hermes-v0.23.6-4285f4?style=for-the-badge&logo=github&labelColor=0b1f4d" alt="Hermes Agent v0.23.6"/>
-  <img src="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge&labelColor=0b1f4d" alt="Living Project"/>
-  <img src="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows&labelColor=0b1f4d" alt="Windows 11"/>
-  <img src="https://img.shields.io/badge/Local_Inference-CPU_Only-ea4335?style=for-the-badge&labelColor=0b1f4d" alt="CPU Only"/>
-  <img src="https://img.shields.io/badge/Providers-15-34a853?style=for-the-badge&labelColor=0b1f4d" alt="15 Providers"/>
-  <img src="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-17A398?style=for-the-badge&labelColor=0b1f4d" alt="6 Active of 79 MCP Servers"/>
-  <img src="https://img.shields.io/badge/Skills-961-4285f4?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/>
-  <img src="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d" alt="34 Active Plugins"/>
+  <a href="https://img.shields.io/badge/Hermes-v0.23.6-4285f4?style=for-the-badge&logo=github&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Hermes-v0.23.6-4285f4?style=for-the-badge&logo=github&labelColor=0b1f4d" alt="Hermes Agent v0.23.6"/></a>
+  <a href="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Status-Living_Project-17A398?style=for-the-badge&labelColor=0b1f4d" alt="Living Project"/></a>
+  <a href="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Windows-11_Build_26300-0078D4?style=for-the-badge&logo=windows&labelColor=0b1f4d" alt="Windows 11"/></a>
+  <a href="https://img.shields.io/badge/Local_Inference-CPU_Only-ea4335?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Local_Inference-CPU_Only-ea4335?style=for-the-badge&labelColor=0b1f4d" alt="CPU Only"/></a>
+  <a href="https://img.shields.io/badge/Providers-15-34a853?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Providers-15-34a853?style=for-the-badge&labelColor=0b1f4d" alt="15 Providers"/></a>
+  <a href="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-17A398?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/MCP_Servers-6_Active_/_79-17A398?style=for-the-badge&labelColor=0b1f4d" alt="6 Active of 79 MCP Servers"/></a>
+  <a href="https://img.shields.io/badge/Skills-961-4285f4?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Skills-961-4285f4?style=for-the-badge&labelColor=0b1f4d" alt="961 Skills"/></a>
+  <a href="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d"><img src="https://img.shields.io/badge/Plugins-34_Active-fbbc04?style=for-the-badge&labelColor=0b1f4d" alt="34 Active Plugins"/></a>
   <a href="https://github.com/MlkBlk-IT/hermes-environment/releases"><img src="https://img.shields.io/github/downloads/MlkBlk-IT/hermes-environment/total?style=for-the-badge&logo=github&label=Downloads&labelColor=0b1f4d&color=34a853" alt="Downloads" /></a>
   <a href="https://github.com/MlkBlk-IT/hermes-environment"><img src="https://komarev.com/ghpvc/?username=MlkBlk-IT-hermes-environment&style=for-the-badge&color=4285f4&label=PAGE+VIEWS&labelColor=0b1f4d" alt="Page Views" /></a>
 </p>
@@ -92,7 +92,7 @@ Every metric, figure, and configuration detail comes from **direct inspection an
 ## 🏗️ Architecture Overview
 
 <p align="center">
-  <img src="assets/figures/fig_architecture.png" alt="System Architecture (2026-11-01 baseline)" width="900"/>
+  <a href="https://github.com/MlkBlk-IT/hermes-environment/blob/main/assets/figures/fig_architecture.png"><img src="assets/figures/fig_architecture.png" alt="System Architecture (2026-11-01 baseline)" width="900"/></a>
 </p>
 <p align="center"><sub><i>Note: Static PNG figures in <code>assets/figures/</code> reflect the 2026-11-01 baseline snapshot. The current 2026-12-06 routing chain is shown below.</i></sub></p>
 
@@ -128,7 +128,7 @@ Hermes Agent v0.23.6 (Gateway :8642, multiplex_profiles: false)
 
 ## 🌐 Ecosystem — Built on Hermes
 
-<div align="center"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/projects-map-v4.svg" width="100%" alt="MLKBLK-IT Ecosystem Map v4" /></div>
+<div align="center"><a href="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/projects-map-v4.svg"><img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/projects-map-v4.svg" width="100%" alt="MLKBLK-IT Ecosystem Map v4" /></a></div>
 
 Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, and documented **on this Hermes environment**.
 

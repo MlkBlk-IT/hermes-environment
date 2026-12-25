@@ -6,7 +6,7 @@
 
 | Property | Value |
 |---|---|
-| Path | `C:\Users\Tech\AppData\Local\hermes\config.yaml` |
+| Path | `C:\Users\<user>\AppData\Local\hermes\config.yaml` |
 | Lines | `3,226` *(down from `4,734` on `2026-12-02`)* |
 | Size | `101,046` bytes *(down from `160,828` bytes)* |
 | Config version | `56` |
@@ -63,7 +63,7 @@
 | Property | Value |
 |---|---|
 | Total `SKILL.md` files | `961` (`257` top-level dirs) |
-| Skills directory | `C:\Users\Tech\AppData\Local\hermes\skills` |
+| Skills directory | `C:\Users\<user>\AppData\Local\hermes\skills` |
 | Auto-load skills | `master-prompt`, `always-on` (`R0 ZERO-LIE`) |
 
 ## A.7 Sessions (`state.db`)

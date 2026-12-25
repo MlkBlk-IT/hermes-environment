@@ -24,11 +24,11 @@ Because there is no GPU, all local inference runs on CPU. `local_runtime` is kep
 |---|---|
 | Version | `Hermes Agent v0.23.6` (`2026.9.24`, stable, local commit `a6d60eda2aa6`) |
 | Install method | `git` |
-| Install directory | `C:\Users\Tech\AppData\Local\hermes\hermes-agent` |
+| Install directory | `C:\Users\<user>\AppData\Local\hermes\hermes-agent` |
 | Python (Hermes runtime) | `3.14.9` (note: `py -3.12` used separately for `curl_cffi` / compiled `.exe` scripts) |
 | OpenAI SDK | `2.54.0` |
 
-Root: `C:\Users\Tech\AppData\Local\hermes`
+Root: `C:\Users\<user>\AppData\Local\hermes`
 
 | Path | Role |
 |---|---|

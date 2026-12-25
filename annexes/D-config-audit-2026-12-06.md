@@ -12,7 +12,7 @@
 | 3 | **MEDIUM** | Frozen profiles `coder` & `researcher` (`FROZEN-PROFILES-NOTE.md`) were still exposed on gateway listener (`/p/coder/v1`, `/p/researcher/v1`) because `gateway.multiplex_profiles: true` | `hermes config set gateway.multiplex_profiles false` | `hermes config get gateway.multiplex_profiles` → `false` *(takes effect on next gateway restart)* |
 | 4 | **MEDIUM** | `hermes config check` flagged 2 unknown toolsets in `platform_toolsets.cli`: `crystallize` (disabled plugin) and `hermes-connector` | Cleaned `platform_toolsets.cli` via `hermes config set` | `hermes config check` → **`Config version: 56 ✓` (`0` warnings)** |
 | 5 | **LOW** | Dual `reasoning_effort`: unrecognized root `reasoning_effort: medium` vs canonical `agent.reasoning_effort: high` | `hermes config unset reasoning_effort` | Root key removed (`None`); `agent.reasoning_effort: high` preserved |
-| 6 | **LOW** | Legacy `C:\Users\Tech\.hermes\config.yaml` still had retired `loom: enabled: true` and `default: hermes-free` | Disabled `loom` (`enabled: false`) and updated default to `hermes-verified-free` (backed up first) | Verified file contents cleanly updated |
+| 6 | **LOW** | Legacy `C:\Users\<user>\.hermes\config.yaml` still had retired `loom: enabled: true` and `default: hermes-free` | Disabled `loom` (`enabled: false`) and updated default to `hermes-verified-free` (backed up first) | Verified file contents cleanly updated |
 
 ## D.2 Open Operational Items (Tracked — Intentionally Not Auto-Deleted)
 
@@ -21,7 +21,7 @@ These items were verified during the `2026-12-06` audit and left intact pending 
 | # | Item | Live Finding | Recommended Action |
 |---|---|---|---|
 | A | **Scheduled task `Hermes-Liveness`** | Target `D:\Hermes-Setup\scripts\hermes-liveness-hidden.vbs` does **not** exist (`D:\Hermes-Setup` removed) | Note: Hermes already runs internal cron `Gateway liveness watchdog` every 10 min (`ok`). Either recreate `D:\Hermes-Setup` scripts or unregister the orphaned Windows task. |
-| B | **Scheduled task `Hermes-Weekly-Backup`** | Target `D:\Hermes-Setup\scripts\hermes-backup.ps1` does **not** exist | Recreate backup script under `C:\Users\Tech\AppData\Local\hermes\scripts\` (or `D:\Backups\`) and retarget the task. |
+| B | **Scheduled task `Hermes-Weekly-Backup`** | Target `D:\Hermes-Setup\scripts\hermes-backup.ps1` does **not** exist | Recreate backup script under `C:\Users\<user>\AppData\Local\hermes\scripts\` (or `D:\Backups\`) and retarget the task. |
 | C | **Scheduled task `Hermes_Gateway_RestartOnce`** | Target `...\cache\scratch\gwrestart.bat` does **not** exist (one-shot artifact) | Unregister orphaned helper task when convenient. |
 | D | **Gateway restart for `multiplex_profiles: false`** | Running `Hermes_Gateway` process (PID `11980`, started `2026-12-04`) loads `multiplex_profiles` at startup | Restart externally via `schtasks /run /tn Hermes_Gateway` during a quiet window to unmount `/p/coder/v1` and `/p/researcher/v1`. |
 | E | **2 pinned cron jobs** | `Dream nocturne` and `Optimisation hebdo` remain pinned to `deepseek-ai/deepseek-v4.1-flash-maas` (both succeeded `2026-12-06`) | Keep or `--unpin` once the 3 fixed unpinned crons confirm `ok` on their next scheduled runs. |
@@ -39,6 +39,6 @@ These items were verified during the `2026-12-06` audit and left intact pending 
 
 ## D.4 Backups Created During Remediation
 
-- `C:\Users\Tech\AppData\Local\hermes\config.yaml.bak.20261206-143038`
-- `C:\Users\Tech\.hermes\config.yaml.bak.20261206-143038`
+- `C:\Users\<user>\AppData\Local\hermes\config.yaml.bak.20261206-143038`
+- `C:\Users\<user>\.hermes\config.yaml.bak.20261206-143038`
 - `D:\Backups\hermes-environment-bak-20261206-143059\` (all 16 pre-edit documentation files)

@@ -6,7 +6,7 @@
 
 | Property | Value (`2026-12-02`) | Value (`2026-12-06`, post-fix) |
 |---|---|---|
-| Path | `C:\Users\Tech\AppData\Local\hermes\config.yaml` | `C:\Users\Tech\AppData\Local\hermes\config.yaml` |
+| Path | `C:\Users\<user>\AppData\Local\hermes\config.yaml` | `C:\Users\<user>\AppData\Local\hermes\config.yaml` |
 | Size | `160,828` bytes | **`101,046` bytes** (`-37.2%`) |
 | Lines | `4,734` | **`3,226`** (`-1,508` lines) |
 | Schema version | `_config_version: 54` | **`_config_version: 56`** |

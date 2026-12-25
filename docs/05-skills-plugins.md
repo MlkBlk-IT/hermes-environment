@@ -6,7 +6,7 @@
 
 ### Overview
 
-The Hermes installation contains **961 `SKILL.md` files** across **257 top-level directories** under `C:\Users\Tech\AppData\Local\hermes\skills` (up from `876` on `2026-11-02`).
+The Hermes installation contains **961 `SKILL.md` files** across **257 top-level directories** under `C:\Users\<user>\AppData\Local\hermes\skills` (up from `876` on `2026-11-02`).
 
 ### Auto-Load Skills
 
