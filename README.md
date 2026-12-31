@@ -48,11 +48,11 @@
 | Tag | Change | Evidence |
 |---|---|---|
 | 🚀 upgrade | Upgraded to **Hermes Agent `v0.23.6`** (`a6d60eda2aa6`), `config.yaml` `v56` slimmed `-37%` (`4,734 → 3,226` lines) | `hermes.exe --version`, `config.yaml` |
-| 🔀 routing | Default routed through local **OmniRoute** (`:20128`) + **`63` fallback routes** + 4-tier delegation **`model_map`** (`fast`/`anon`/`vision`/`deep`) | `config.yaml` v56 |
-| 🛠️ fix | Fixed 3 failing crons (`hermes-free` 24k ctx < 64k min) by switching default & delegation to **`hermes-verified-free`** (`131k` ctx); disabled `gateway.multiplex_profiles`; unset stale root `reasoning_effort`; cleaned `platform_toolsets.cli` (`0` warnings); recreated Qdrant `hermes_qwen3_memory` (`2560d` EUCLID, `green`); disabled retired `loom` in `~/.hermes/config.yaml` | `hermes config check`, Qdrant `:16333` |
+| 🔀 routing | Default routed through local **OmniRoute** (`:<ROUTER_PORT>`) + **`63` fallback routes** + 4-tier delegation **`model_map`** (`fast`/`anon`/`vision`/`deep`) | `config.yaml` v56 |
+| 🛠️ fix | Fixed 3 failing crons (`hermes-free` 24k ctx < 64k min) by switching default & delegation to **`hermes-verified-free`** (`131k` ctx); disabled `gateway.multiplex_profiles`; unset stale root `reasoning_effort`; cleaned `platform_toolsets.cli` (`0` warnings); recreated Qdrant `hermes_qwen3_memory` (`2560d` EUCLID, `green`); disabled retired `loom` in `~/.hermes/config.yaml` | `hermes config check`, Qdrant `:<QDRANT_PORT>` |
 | ⚡ mcp | Further pruned active MCP servers to **`6` active / `73` disabled (`79` declared)** — added `nous-portal`, disabled `apify`, `craft-anything`, `desktopcommander` | `config.yaml` v56 |
 | 🛡️ contract | Adopted **R0 ZERO-LIE** verification protocol in `SOUL.md` & `MASTER-PROMPT.md` (`2026-12-03`) | `SOUL.md`, `MASTER-PROMPT.md` |
-| ⏱️ ops | Added 12th cron job (`job-search-weekly`); audited Windows scheduled tasks & logged missing `D:\Hermes-Setup` targets | `cron/jobs.json`, `Get-ScheduledTask` |
+| ⏱️ ops | Added 12th cron job (`job-search-weekly`); audited Windows scheduled tasks & logged missing `<WORKSPACE_ROOT>/Hermes-Setup` targets | `cron/jobs.json`, `Get-ScheduledTask` |
 | 📖 addenda | Full `2026-12-06` operational addendum + config health remediation ledger | [docs/10](docs/10-update-audit-addendum-2026-12-06.md) · [Annex D](annexes/D-config-audit-2026-12-06.md) |
 
 <details>
@@ -101,12 +101,12 @@ Every metric, figure, and configuration detail comes from **direct inspection an
 The active routing chain verified on **2026-12-06** stays strictly `$0` / free-tier first (with `IcyCache` / `IcyLoom` / `Osiris` retired):
 
 ```text
-Hermes Agent v0.23.6 (Gateway :8642, multiplex_profiles: false)
-  ├─ Default: omniroute (:20128, hermes-verified-free, 131k ctx) + prompt_caching (1h)
+Hermes Agent v0.23.6 (Gateway :<API_PORT>, multiplex_profiles: false)
+  ├─ Default: omniroute (:<ROUTER_PORT>, hermes-verified-free, 131k ctx) + prompt_caching (1h)
   ├─ Fallback chain: 63 ordered routes across omniroute, nvidia, vertex, openrouter, kilo, cloudflare, gemini, groq, mistral-custom, nous
   ├─ Delegation: omniroute (hermes-verified-free) + model_map (fast / anon / vision / deep) — max 4 concurrent, depth 2
-  ├─ Memory: qwen-chroma-auto → Qdrant (:16333, hermes_qwen3_memory 2560d EUCLID + hermes_skills_index) + LM Studio (:1234)
-  └─ Last resort: LM Studio (:1234, CPU-only, local_runtime: false)
+  ├─ Memory: qwen-chroma-auto → Qdrant (:<QDRANT_PORT>, hermes_qwen3_memory 2560d EUCLID + hermes_skills_index) + LM Studio (:<LLM_PORT>)
+  └─ Last resort: LM Studio (:<LLM_PORT>, CPU-only, local_runtime: false)
 ```
 
 ---
@@ -143,7 +143,7 @@ Every project in [@MlkBlk-IT](https://github.com/MlkBlk-IT) is built, tested, an
 | **Smart RAM Booster** | [MlkBlk-IT/smart-ram-booster](https://github.com/MlkBlk-IT/smart-ram-booster) | Windows 11 RAM optimizer — native engine, real measurements |
 | **ViaRoma** | private | Full AI gateway, built solo in 16h |
 | **LoFT** | [MlkBlk-IT/LoFT](https://github.com/MlkBlk-IT/LoFT) | CPU-only LoRA fine-tuning lab (MIT) |
-| **Mcp-QadGraph** | [D:/](https://github.com/MlkBlk-IT) | MCP + Qdrant graph integration |
+| **Mcp-QadGraph** | [MlkBlk-IT](https://github.com/MlkBlk-IT) | MCP + Qdrant graph integration |
 | **IcyCache / Icy-Loom / Osiris** | archived / retired | Earlier experiments (retired from active Hermes runtime in Nov/Dec 2026) |
 
 ---
@@ -185,7 +185,7 @@ hermes-environment/
 │   ├── 04-providers-models.md                 ← 15 providers, OmniRoute default, 63 fallbacks, 851.7M + 1.064B cache tokens
 │   ├── 05-skills-plugins.md                   ← 961 skills, 34 active / 48 disabled plugins + 13 desktop plugins
 │   ├── 06-cron-sessions.md                    ← 12 cron jobs, 624 sessions, state.db (1.16 GiB)
-│   ├── 07-projects-ecosystem.md               ← D:\ project inventory (52 dirs) & active/retired infra
+│   ├── 07-projects-ecosystem.md               ← local project inventory (52 dirs) & active/retired infra
 │   ├── 08-setup-ops-2026-11-04.md             ← Historical log: versioned setup, backup, profiles, liveness
 │   ├── 09-update-optimizations-2026-12-02.md  ← Update v0.23.5, legacy retirement, context/MCP optimizations
 │   └── 10-update-audit-addendum-2026-12-06.md ← Addendum: v0.23.6, OmniRoute routing, model_map, R0 protocol & fixes
@@ -229,10 +229,10 @@ This is a **documentation repository** — not a runnable installer. To replicat
 
 | Service | Endpoint / Command | Purpose |
 |---------|--------------------|---------|
-| Hermes Gateway | `http://127.0.0.1:8642/health` / `bin\hermes.exe gateway status` | Scheduled task `Hermes_Gateway` (`200 OK`) |
-| OmniRoute | `http://127.0.0.1:20128/v1/models` *(note: `/health` is `404`)* | Default & delegation router (`hermes-verified-free`) |
-| Qdrant | `http://127.0.0.1:16333/collections` | Vector stores (`hermes_skills_index` + `hermes_qwen3_memory`) |
-| LM Studio | `http://127.0.0.1:1234/v1/models` | Embeddings + last-resort local fallback |
+| Hermes Gateway | `http://localhost:<API_PORT>/health` / `bin\hermes.exe gateway status` | Scheduled task `Hermes_Gateway` (`200 OK`) |
+| OmniRoute | `http://localhost:<ROUTER_PORT>/v1/models` *(note: `/health` is `404`)* | Default & delegation router (`hermes-verified-free`) |
+| Qdrant | `http://localhost:<QDRANT_PORT>/collections` | Vector stores (`hermes_skills_index` + `hermes_qwen3_memory`) |
+| LM Studio | `http://localhost:<LLM_PORT>/v1/models` | Embeddings + last-resort local fallback |
 | Windows Tasks | `Hermes_Gateway`, `HermesChromeOrphanReaper` *(+ legacy `Hermes-Liveness` / `Hermes-Weekly-Backup` audited in Annex D)* | Background health & orphan cleanup |
 
 ---
